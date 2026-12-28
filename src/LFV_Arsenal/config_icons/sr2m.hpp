@@ -1,0 +1,21 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+class SR2M { icono = "LFV_Arsenal/GUI/icons/armas/sr2m.paa"; };

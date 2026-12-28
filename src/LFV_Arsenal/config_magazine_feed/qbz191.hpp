@@ -1,0 +1,22 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+class TK_Mag_QBZ191_30Rnd { feed="qbz30"; calibers="58x42"; };

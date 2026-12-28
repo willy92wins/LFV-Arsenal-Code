@@ -1,0 +1,21 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+class SAKO { icono = "LFV_Arsenal/GUI/icons/armas/sako.paa"; };

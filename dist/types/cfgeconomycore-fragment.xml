@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes" ?>
+
+<ce folder="lfv_arsenal">
+    <file name="types.xml" type="types" />
+    <file name="cfgspawnabletypes.xml" type="spawnabletypes" />
+</ce>

@@ -1,0 +1,20 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+class PB { icono = "LFV_Arsenal/GUI/icons/armas/pb.paa"; };

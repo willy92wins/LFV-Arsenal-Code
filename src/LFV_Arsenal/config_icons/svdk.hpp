@@ -1,0 +1,20 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+class SVDK { icono = "LFV_Arsenal/GUI/icons/armas/svdk.paa"; };

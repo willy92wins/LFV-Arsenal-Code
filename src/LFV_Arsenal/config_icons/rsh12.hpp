@@ -1,0 +1,19 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+class RSh12 { icono = "LFV_Arsenal/GUI/icons/armas/rsh12.paa"; };

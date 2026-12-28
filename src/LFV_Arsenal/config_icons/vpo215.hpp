@@ -1,0 +1,19 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+class VPO215 { icono = "LFV_Arsenal/GUI/icons/armas/vpo215.paa"; };

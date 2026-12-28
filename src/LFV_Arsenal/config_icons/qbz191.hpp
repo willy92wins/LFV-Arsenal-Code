@@ -1,0 +1,20 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+class QBZ191 { icono = "LFV_Arsenal/GUI/icons/armas/qbz191.paa"; };

@@ -1,0 +1,20 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+class TK_Mag_UTES_NSV_50Rnd { feed="belt127"; calibers="127x108"; };

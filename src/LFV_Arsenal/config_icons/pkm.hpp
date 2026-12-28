@@ -1,0 +1,21 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+			class pkm			{ icono = "LFV_Arsenal/GUI/icons/armas/pkm.paa"; };

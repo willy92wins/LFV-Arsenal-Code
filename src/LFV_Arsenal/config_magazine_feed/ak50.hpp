@@ -1,0 +1,20 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+class TK_Mag_AK50_10Rnd { feed="127x99"; calibers="127x99"; };

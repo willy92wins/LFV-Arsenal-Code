@@ -1,0 +1,22 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+class ppsh41 { icono = "LFV_Arsenal/GUI/icons/armas/ppsh41.paa"; };

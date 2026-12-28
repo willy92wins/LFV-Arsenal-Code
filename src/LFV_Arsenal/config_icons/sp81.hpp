@@ -1,0 +1,20 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+class SP81 { icono = "LFV_Arsenal/GUI/icons/armas/sp81.paa"; };

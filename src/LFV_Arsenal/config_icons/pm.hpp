@@ -1,0 +1,19 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+class PM { icono = "LFV_Arsenal/GUI/icons/armas/pm.paa"; };

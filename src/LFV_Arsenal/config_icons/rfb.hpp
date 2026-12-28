@@ -1,0 +1,20 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+class RFB { icono="LFV_Arsenal/GUI/icons/armas/rfb.paa"; };

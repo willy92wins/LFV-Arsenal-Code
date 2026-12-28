@@ -1,0 +1,19 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+class MP18 { icono="LFV_Arsenal/GUI/icons/armas/mp18.paa"; };

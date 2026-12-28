@@ -1,0 +1,1949 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes" ?>
+<spawnabletypes>
+
+	<type name="TK_9A91">
+		<attachments chance="1.00">
+			<item name="TK_9a91_KBP_9a91_Hndgrd" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_9A91_KBP_Bttstck" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_9A91_KBP_Grip" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_9a91_KBP_Handguard_Retainer_Muzzle" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Mag_9A91_9A91_20Rnd" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_AA12">
+		<attachments chance="1.00">
+			<item name="TK_AA12_MPS_457mm_12g_Barrel" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_AA12_MPS_Bttstck" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Mag_AA12_8Rnd" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_ADAR215">
+		<attachments chance="1.00">
+			<item name="TK_AR15_Adar_406mm_Barrel" chance="1.00">
+				<attachments chance="1.00">
+					<item name="TK_AR15_Colt_USGI_A2_556x45_Muzzle" chance="1.00" />
+				</attachments>
+			</item>
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_AR15_Adar_Wood_V1_Hndgrd" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_AR15_Colt_Stock_Tube_Adar215_StockAdapter" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_AR15_Adar_Wood_V1_Grip" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_EOTech_EXPS3_Optic" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Mag_STANAG_Colt_30Rnd" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_AK101">
+		<attachments chance="1.00">
+			<item name="TK_AK_Izhmash_AK74M_Plastic_Hndgrd" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_AK74M_Izhmash_AK74M_Bttstck" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_AK_Izhmash_AK74_Plastic_Grip" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_AK_Izhmash_AK101_556x45_Muzzle" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Dovetail_EKB_OKP7_Dovetail_Optic" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Mag_AK_6L29_30Rnd" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_AK102">
+		<attachments chance="1.00">
+			<item name="TK_AK_Izhmash_AK74M_Plastic_Ak102_Hndgrd" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_AK74M_Izhmash_AK74M_Ak102_Bttstck" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_AK_Izhmash_AK74_Plastic_Ak102_Grip" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_AK102_Izhmash_556x45_Muzzle" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Dovetail_EKB_OKP7_Dovetail_Optic" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Mag_AK_6L29_30Rnd" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_AK103">
+		<attachments chance="1.00">
+			<item name="TK_AK_Izhmash_AK74M_Plastic_Ak103_Hndgrd" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_AK74M_Izhmash_AK74M_Ak103_Bttstck" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_AK_Izhmash_AK74_Plastic_Ak103_Grip" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_AK103_Izhmash_762x39_Muzzle" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Dovetail_EKB_OKP7_Dovetail_Optic" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Mag_AK_6l10_30Rnd" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_AK104">
+		<attachments chance="1.00">
+			<item name="TK_AK74M_Izhmash_AK74M_Ak104_Bttstck" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_AK_Izhmash_AK74_Plastic_Ak104_Grip" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_AK_Izhmash_AKM_762x39_Muzzle" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Dovetail_EKB_OKP7_Dovetail_Optic" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_AK_Izhmash_AK74M_Plastic_Ak104_Hndgrd" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Mag_AK_6l10_30Rnd" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_AK12">
+		<attachments chance="1.00">
+			<item name="TK_AK12_Izhmash_Hndgrd" chance="1.00">
+				<attachments chance="1.00">
+					<item name="TK_All_Bcm_Mod_3_Foregrip" chance="1.00" />
+				</attachments>
+			</item>
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_AK12_Izhmash_Tube_Bttstck" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_AR15_Izhmash_AK12_Bttstck" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_AK12_Izhmash_Grip" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_AK12_Izhmash_Brake_Compensator" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_EOTech_EXPS3_Optic" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Mag_AK74_6l20_30Rnd" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_AK308">
+		<attachments chance="1.00">
+			<item name="TK_AK308_Izhmash_AK308_Hndgrd" chance="1.00">
+				<attachments chance="1.00">
+					<item name="TK_All_Bcm_Mod_3_Foregrip" chance="1.00" />
+				</attachments>
+			</item>
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_AK12_Izhmash_Tube_Ak308_Bttstck" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_AR15_Izhmash_AK12_Ak308_Bttstck" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_AK12_Izhmash_Ak308_Grip" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_AK308_Izhmash_Flash_Hider_762x51_Muzzle" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_EOTech_EXPS3_Optic" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Mag_AK308_20Rnd" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_AK50">
+		<attachments chance="1.00">
+			<item name="TK_AK_Izhmash_AK74_Plastic_Ak50_Grip" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_AK50_Theakguy_AK50_Muzzle_Brake_127x99_Compensator" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_PKM_ZID_PK_Bipod" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Mag_AK50_10Rnd" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_AK545">
+		<attachments chance="1.00">
+			<item name="TK_AK_Sag_Mk3_Chassis_Ak545_Type_Hndgrd" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_AK_SAG_Tube_Bttstck" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_AR15_High_Standart_M4ss_Bttstck" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_AK_SI_Enhanced_Grip" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_AK74M_Izhmash_545x39_Ak545_Muzzle" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_EOTech_EXPS3_Optic" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Mag_AK545_6l23_30Rnd" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_AK74">
+		<attachments chance="1.00">
+			<item name="TK_AK74_Izhmash_Wood_Hndgrd" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_AK74_Izhmash_AK74_Wood_Bttstck" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_AK_Izhmash_AK74_Bakelit_Grip" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_AK74_Izhmash_545x39_Muzzle" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Mag_AK74_6l20_30Rnd" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_AK74M">
+		<attachments chance="1.00">
+			<item name="TK_AK_Izhmash_AK74M_Plastic_Ak74m_Hndgrd" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_AK74M_Izhmash_AK74M_Ak74m_Bttstck" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_AK_Izhmash_AK74_Plastic_Ak74m_Grip" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_AK74M_Izhmash_545x39_Muzzle" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Mag_AK74_6l20_30Rnd" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_AKM">
+		<attachments chance="1.00">
+			<item name="TK_AK74_Izhmash_Wood_Hndgrd" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_AK_Izhmash_AKM_Wood_Bttstck" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_AK_Izhmash_AKM_Bakelit_Grip" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_AK_Izhmash_AKM_762x39_Muzzle" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Dovetail_EKB_OKP7_Dovetail_Optic" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Mag_AK_6l10_30Rnd" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_AKMS">
+		<attachments chance="1.00">
+			<item name="TK_AKMS_Izhmash_Bttstck" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_AK_Izhmash_AKM_Bakelit_Akms_Grip" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_AK_Izhmash_AKM_762x39_Muzzle" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Dovetail_EKB_OKP7_Dovetail_Optic" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Mag_AK_6l10_30Rnd" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_AKS74">
+		<attachments chance="1.00">
+			<item name="TK_AK74_Izhmash_Wood_Hndgrd" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_AKS74_Izhmash_Bttstck" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_AKS74_Izhmash_Bakelit_Grip" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_AK74_Izhmash_545x39_Aks74_Muzzle" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Dovetail_EKB_OKP7_Dovetail_Optic" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Mag_AK74_6l20_30Rnd" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_AKS74U">
+		<attachments chance="1.00">
+			<item name="TK_AKS74U_Izhmash_Bttstck" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_AKS74_Izhmash_Bakelit_Aks74u_Grip" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_AKS74U_Izhmash_545x39_Muzzle" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Mag_AK74_6l20_30Rnd" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_APS">
+		<attachments chance="1.00">
+			<item name="TK_Mag_APS_APS_APB_20Rnd" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_ASH12">
+		<attachments chance="1.00">
+			<item name="TK_CKIB_Ash12_Hndgrd" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_CKIB_Ash12_127x55_Muzzle" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_EOTech_EXPS3_Optic" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Mag_Ash12_10Rnd" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_AUG">
+		<attachments chance="1.00">
+			<item name="TK_Aug_Steyr_A1_508mm_556x45_Barrel" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Aug_Steyr_Closed_Flash_Hider_556x45_Muzzle" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Mag_Aug_Steyr_30Rnd" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_AVT40">
+		<attachments chance="1.00">
+			<item name="TK_AVT40_TOZ_Wood_Bttstck" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_SVT40_TOZ_762x54r_Muzzle" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Dovetail_EKB_OKP7_Dovetail_Optic" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Mag_SVT40_10Rnd" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_AXMC">
+		<attachments chance="1.00">
+			<item name="TK_AXMC_Accuracy_International_686mm_86x70_Barrel" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Axmc_16_Inch_Keymod_Hndgrd" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Ax_Accuracy_International_Ax_Butt_Stock_Bttstck" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Ax_Accuracy_International_Ax_Grip_Grip" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Mag_AX_AI_10Rnd" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_DVL10">
+		<attachments chance="1.00">
+			<item name="TK_DVL10_M2_660mm_Barrel" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_DVL10_Lobaev_Bttstck" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_AR15_Hogue_Overmolded_Grip" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_DVL_10_Lobaev_DVL_10_M2_308_Muzzle" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Mag_DVL10_10Rnd" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_DeagleL5">
+		<attachments chance="1.00">
+			<item name="TK_Mag_DeagleL5_7Rnd" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_FiveSeven">
+		<attachments chance="1.00">
+			<item name="TK_Mag_FiveSeven_FN_20Rnd" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_G28">
+		<attachments chance="1.00">
+			<item name="TK_417_HK_G28_Buffer_Tube_StockAdapter" chance="1.00">
+				<attachments chance="1.00">
+					<item name="TK_417_HK_G28_Adjustable_Buttstock_Bttstck" chance="1.00">
+						<attachments chance="1.00">
+							<item name="TK_417_HK_417_Adjustable_Buttstock_Cheek_Bttstck" chance="1.00" />
+						</attachments>
+					</item>
+				</attachments>
+			</item>
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_AR15_HK_Battle_Grip_Beavertail_Ral_Grip" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_EOTech_EXPS3_Optic" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Mag_HK417_HK_20Rnd" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_G36">
+		<attachments chance="1.00">
+			<item name="TK_G36_HK_Buttstock_Bttstck" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_G36_HK_4_Prong_Flash_Hider_556x45_Muzzle" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_G36_HK_Optic" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Mag_G36_HK_30Rnd" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_GLOCK18C">
+		<attachments chance="1.00">
+			<item name="TK_GLOCK18C_Glock_18C_114mm_9x19_Barrel" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Mag_Glock_17Rnd" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_Glock17">
+		<attachments chance="1.00">
+			<item name="TK_Glock_Alpha_Wolf_Thread_Protector_9x19_Muzzle" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Mag_Glock_17Rnd" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_Glock19X">
+		<attachments chance="1.00">
+			<item name="TK_Mag_Glock_W_Pad_19Rnd" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_HK416">
+		<attachments chance="1.00">
+			<item name="TK_AR15_HK_HK416A5_Upper" chance="1.00">
+				<attachments chance="1.00">
+					<item name="TK_EOTech_EXPS3_Optic" chance="1.00" />
+				</attachments>
+			</item>
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_416_HK_368mm_556x45_Barrel" chance="1.00">
+				<attachments chance="1.00">
+					<item name="TK_AR15_Colt_USGI_A2_556x45_Muzzle" chance="1.00" />
+				</attachments>
+			</item>
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_416_HK_Quad_Rail_Hndgrd" chance="1.00">
+				<attachments chance="1.00">
+					<item name="TK_All_Bcm_Mod_3_Foregrip" chance="1.00" />
+				</attachments>
+			</item>
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_AR15_HK_Enhanced_Stock_Tube_StockAdapter" chance="1.00">
+				<attachments chance="1.00">
+					<item name="TK_AR15_HK_E1_Bttstck" chance="1.00" />
+				</attachments>
+			</item>
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_AR15_HK_Grip_V2_Grip" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Mag_STANAG_Colt_30Rnd" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_KS23">
+		<attachments chance="1.00">
+			<item name="TK_KS23_510mm_23x75_Barrel" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_KS23_TOZ_KS23M_Hndgrd" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_KS23_TOZ_Metal_Bttstck" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Mag_KS23_3Rnd" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_M16A1">
+		<attachments chance="1.00">
+			<item name="TK_AR15_Colt_M16A1E1_Upper" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_AR15_Colt_M16_508mm_556x45_Barrel" chance="1.00">
+				<attachments chance="1.00">
+					<item name="TK_AR15_Colt_USGI_A1_3_Prong_Flash_Hider_556x45_Muzzle" chance="1.00" />
+				</attachments>
+			</item>
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_AR15_Colt_M16A1_Hndgrd" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_AR15_Colt_M16A1_Type_7_Bttstck" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_AR15_Colt_A1_Grip" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Mag_STANAG_Colt_30Rnd" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_M16A2">
+		<attachments chance="1.00">
+			<item name="TK_AR15_Colt_M16A2_Upper" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_AR15_Colt_M16A2_508mm_556x45_Barrel" chance="1.00">
+				<attachments chance="1.00">
+					<item name="TK_AR15_Colt_USGI_A2_556x45_Muzzle" chance="1.00" />
+				</attachments>
+			</item>
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_AR15_Colt_M16A2_Hndgrd" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_AR15_Colt_M16A1_Type_7_Bttstck" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_AR15_Colt_A2_M16A2_Grip" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Mag_STANAG_Colt_30Rnd" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_M1911A1">
+		<attachments chance="1.00">
+			<item name="TK_M1911_Anarchy_Outdoors_Muzzle_Brake_1143x23_Compensator" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Mag_M1911_Colt_M1911A1_7Rnd" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_M1A">
+		<attachments chance="1.00">
+			<item name="TK_M1a_Springfield_Armory_Socom_16_Bttstck" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Mag_M14_20Rnd" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_M3S90">
+		<attachments chance="1.00">
+			<item name="TK_M3_Benelli_500mm_12g_Barrel" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_M3_Benelli_Forend_Hndgrd" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_M3_Benelli_Pistol_Grip_Synthetic_Stock_Bttstck" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_EOTech_EXPS3_Optic" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Mag_M3_7Rnd" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_M3S90_Tube">
+		<attachments chance="1.00">
+			<item name="TK_M3_Benelli_500mm_12g_Barrel" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_M3_Benelli_Forend_Hndgrd" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_M3_Benelli_Pistol_Grip_Synthetic_Stock_Bttstck" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_EOTech_EXPS3_Optic" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_M4A1">
+		<attachments chance="1.00">
+			<item name="TK_AR15_Colt_M4A1_Upper" chance="1.00">
+				<attachments chance="1.00">
+					<item name="TK_EOTech_EXPS3_Optic" chance="1.00" />
+				</attachments>
+			</item>
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_AR15_370mm_Barrel" chance="1.00">
+				<attachments chance="1.00">
+					<item name="TK_AR15_Colt_USGI_A2_556x45_Muzzle" chance="1.00" />
+				</attachments>
+			</item>
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_AR15_Colt_M4_Hndgrd" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_AR15_Colt_Stock_Tube_StockAdapter" chance="1.00">
+				<attachments chance="1.00">
+					<item name="TK_AR15_Colt_N1_Bttstck" chance="1.00" />
+				</attachments>
+			</item>
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_AR15_Colt_A2_Grip" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Mag_STANAG_Colt_30Rnd" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_M590">
+		<attachments chance="1.00">
+			<item name="TK_M590_508mm_12g_Barrel" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_M590_Hndgrd" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_M590_Bttstck" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_M60">
+		<attachments chance="1.00">
+			<item name="TK_M60E4_Heavy_475mm_762x51_Barrel" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_M60E4_Mod1_Hndgrd" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_M60E4_Bttstck" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_M60E4_Trigger_Group_Grip" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_M60_Usord_M60e4_Bipod" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Mag_M60_Capco_M60E3_100Rnd" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_M60_v1">
+		<attachments chance="1.00">
+			<item name="TK_M60E4_Heavy_475mm_762x51_Barrel" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_M60E4_Mod1_Hndgrd" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_M60E4_Bttstck" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_M60E4_Trigger_Group_Grip" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_M60_Usord_M60e4_Bipod" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Mag_M60_Capco_M60E3_100Rnd" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_M700">
+		<attachments chance="1.00">
+			<item name="TK_M700_Remington_Heavy_660mm_Barrel" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_M700_Magpul_Pro_700_Chassis_Bttstck" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Mag_M700_Magpul_PMAG_AC_5Rnd" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_M870">
+		<attachments chance="1.00">
+			<item name="TK_870_Remington_508mm_12g_Barrel" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_870_Remington_Speedfeed_Short_Hndgrd" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_870_Remington_SPS_Bttstck" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_M9A3">
+		<attachments chance="1.00">
+			<item name="TK_M9_Beretta_M9a3_Protector_9x19_Muzzle" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Mag_M9_M9A3_17Rnd" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_MC255">
+		<attachments chance="1.00">
+			<item name="TK_MC255_755mm_12g_Barrel" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_MC255_CKIB_255_Wood_Hndgrd" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_MC255_CKIB_255_Wood_Bttstck" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_MC255_CKIB_Choke_12g_Muzzle" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Mag_MC255_5Rnd" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_MCX300">
+		<attachments chance="1.00">
+			<item name="TK_Mcx_SIG_Mcx_Gen1_105_Inch_Hndgrd" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_AR15_Colt_M16A1_Type_7_Bttstck" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_EOTech_EXPS3_Optic" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Mag_STANAG_Magpul_PMAG_M3_BLK_30Rnd" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_MDR">
+		<attachments chance="1.00">
+			<item name="TK_MDR_DT_406mm_556x45_Barrel" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_MDR_DT_MDR_Hndgrd" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_MDR_DT_MDR_Grip" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_AR15_Colt_USGI_A2_556x45_Muzzle" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_EOTech_EXPS3_Optic" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Mag_STANAG_Colt_30Rnd" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_MK17">
+		<attachments chance="1.00">
+			<item name="TK_Mk16_FN_Scar_Folding_Stock_Bttstck" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_EOTech_EXPS3_Optic" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Mag_MK17_FN_20Rnd" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_MK18">
+		<attachments chance="1.00">
+			<item name="TK_MK18_Sword_Mjolnir_Upper" chance="1.00">
+				<attachments chance="1.00">
+					<item name="TK_EOTech_EXPS3_Optic" chance="1.00" />
+				</attachments>
+			</item>
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_MK18_Sword_Mjolnir_610mm_86x70_Barrel" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_MK18_Sword_Mjolnir_18_Inch_Hndgrd" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_AR15_Colt_A2_Bttstck" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_AR15_Colt_A2_Grip" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_MK18_Sword_Mjolnir_Hammer" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_MK18_Sword_Mjolnir_Trigger" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_MK18_Sword_Mjolnir_Selector" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_MK18_Sword_Mjolnir_BoltCatch" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_MK18_Sword_Mjolnir_MagRelease" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_MK18_Sword_Mjolnir_TriggerGroup" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Mag_MK18_Mjolnir_10Rnd" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_MK47">
+		<attachments chance="1.00">
+			<item name="TK_MK47_CMMG_MK47_Upper" chance="1.00">
+				<attachments chance="1.00">
+					<item name="TK_EOTech_EXPS3_Optic" chance="1.00" />
+				</attachments>
+			</item>
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_MK47_CMMG_409mm_762x39_Barrel" chance="1.00">
+				<attachments chance="1.00">
+					<item name="TK_AK_CNC_Warrior_AR15_Thread_Adapter_Muzzle" chance="1.00" />
+				</attachments>
+			</item>
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_MK47_CMMG_Mk3_RML15_Hndgrd" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_AR15_CMMG_Mil_Spec_Tube_StockAdapter" chance="1.00">
+				<attachments chance="1.00">
+					<item name="TK_AR15_Colt_A2_Bttstck" chance="1.00" />
+				</attachments>
+			</item>
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_AR15_Colt_A2_Grip" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_MK47_CMMG_Hammer" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_MK47_CMMG_Trigger" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_MK47_CMMG_Selector" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_MK47_CMMG_TriggerGroup" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Mag_AK_6l10_30Rnd" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_MP155">
+		<attachments chance="1.00">
+			<item name="TK_MP155_Kalashnikov_660mm_12g_Barrel" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_MP155_Izhmeh_MonteCarlo_Walnut_Hndgrd" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_MP155_Izhmeh_MonteCarlo_Walnut_Bttstck" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Mag_MP155_6Rnd" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_MP18">
+		<attachments chance="1.00">
+			<item name="TK_MP18_600mm_762x51_Barrel" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_MP18_Izhmash_Wood_Hndgrd" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_MP18_Izhmash_Wood_Bttstck" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_MP443">
+		<attachments chance="1.00">
+			<item name="TK_Mag_MP443_18Rnd" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_MP5">
+		<attachments chance="1.00">
+			<item name="TK_MP5_HK_Wide_Tropical_Hndgrd" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_MP5_HK_A2_Bttstck" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_MP5_HK_Noveske_Style_3_Lug_9x19_Muzzle" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_EOTech_EXPS3_Optic" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Mag_MP5_HK_30Rnd" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_MP7A2">
+		<attachments chance="1.00">
+			<item name="TK_EOTech_EXPS3_Optic" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Mag_MP7_HK_40Rnd" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_MP9">
+		<attachments chance="1.00">
+			<item name="TK_MP9_BT_Folding_Bttstck" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_MP9_BT_Supressor_Mount_9x19_Muzzle" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_EOTech_EXPS3_Optic" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Mag_MP9_BT_30Rnd" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_MPX">
+		<attachments chance="1.00">
+			<item name="TK_All_SIG_MPX_Mcx_Early_Type_Bttstck" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_MPX_SIG_MPX_Grip" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_MPX_SIG_A2_9x19_Muzzle" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_EOTech_EXPS3_Optic" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Mag_MPX_SIG_30Rnd" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_MR133">
+		<attachments chance="1.00">
+			<item name="TK_MR133_510mm_Barrel" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_MR133_Izhmeh_Hndgrd" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_MR133_Long_Bttstck" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_MR153">
+		<attachments chance="1.00">
+			<item name="TK_MR153_Izhmeh_750mm_12g_Barrel" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_MR153_Izhmeh_Polymer_Hndgrd" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_MR133_Izhmeh_Plastic_Long_Bttstck" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Mag_MR153_4Rnd" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_MR43">
+		<attachments chance="1.00">
+			<item name="TK_MR43_Izhmeh_725mm_12g_Barrel" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_MR43_Izhmeh_Buttpad_Bttstck" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_MXLR">
+		<attachments chance="1.00">
+			<item name="TK_MXLR_Marlin_610mm_784x49_Barrel" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_MXLR_Marlin_Hndgrd" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_MXLR_Marlin_Bttstck" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_M1895_Xs_Marlin_Optic_Mount_Optic" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_Mosin">
+		<attachments chance="1.00">
+			<item name="TK_Mosin_730mm_Barrel" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Mosin_Wood_Bttstck" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_NL545">
+		<attachments chance="1.00">
+			<item name="TK_NL545_CGNL_420mm_545x39_Barrel" chance="1.00">
+				<attachments chance="1.00">
+					<item name="TK_AK74_Izhmash_545x39_Muzzle" chance="1.00" />
+				</attachments>
+			</item>
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_416_Cgnl_Nl545_105_Inch_Hndgrd" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_AR15_Cgnl_Stock_Tube_Bttstck" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_AR15_Colt_A2_Nl545_Grip" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_EOTech_EXPS3_Optic" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Mag_AK545_6l23_30Rnd" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_P226R">
+		<attachments chance="1.00">
+			<item name="TK_P226_SIG_Thread_Protector_9x19_Muzzle" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Mag_P226_15Rnd" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_P90">
+		<attachments chance="1.00">
+			<item name="TK_P90_264mm_57x28_Barrel" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_P90_FN_P90_57x28_Muzzle" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_EOTech_EXPS3_Optic" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Mag_P90_FN_P90_50Rnd" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_PB">
+		<attachments chance="1.00">
+			<item name="TK_PB_Tochmash_9x18pm_Muzzle" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Mag_PM_8Rnd" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_PKM">
+		<attachments chance="1.00">
+			<item name="TK_PK_ZID_Wood_Bttstck" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_PKM_ZID_PK_Grip" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_PKM_ZID_PK_Pkm_Bipod" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Mag_PKM_100Rnd" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_PL15">
+		<attachments chance="1.00">
+			<item name="TK_Mag_PL15_PL15_16Rnd" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_PM">
+		<attachments chance="1.00">
+			<item name="TK_PM_Izhmeh_PM_Grip" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Mag_PM_8Rnd" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_PP91">
+		<attachments chance="1.00">
+			<item name="TK_Mag_PP91_Zmz_20Rnd" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_PPSH41">
+		<attachments chance="1.00">
+			<item name="TK_Ppsh_Zis_Ppsh41_Wood_Bttstck" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_PPSH41_ZIS_Trigger" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Mag_PPSH41_35Rnd" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_QBZ191">
+		<attachments chance="1.00">
+			<item name="TK_QBZ191_Norinco_266mm_58x42_Barrel" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_QBZ191_Norinco_191_Polymer_Hndgrd" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_QBZ191_Norinco_Tube_Bttstck" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_QBZ191_Norinco_191_Stock_Bttstck" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_QBZ191_Norinco_Grip" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_QBZ191_Norinco_191_58x42_Muzzle" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Mag_QBZ191_30Rnd" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_RD704">
+		<attachments chance="1.00">
+			<item name="TK_AK_RD_Adapter_Gen2_Bttstck" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_AR15_Colt_A2_Rd704_Bttstck" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_AR15_Colt_A2_Rd704_Grip" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_AK_Izhmash_AKM_762x39_Muzzle" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_EOTech_EXPS3_Optic" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Mag_AK_6l10_30Rnd" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_RFB">
+		<attachments chance="1.00">
+			<item name="TK_RFB_457mm_762x51_Barrel" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_RFB_KelTec_Hndgrd" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_All_Kel_Tec_RFB_762x51_Muzzle" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_RFB_Ket_Tec_RFB_Scope_Mount_Optic" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Mag_FAL_DS_Arms_SA58_20Rnd" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_RPD">
+		<attachments chance="1.00">
+			<item name="TK_RPD_ZID_520mm_762x39_Barrel" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_RPD_ZID_Wood_Hndgrd" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_RPD_ZID_Wood_Bttstck" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_RPD_ZID_Wood_Grip" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_RPD_ZID_Thread_Protector_762x39_Muzzle" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_RPD_ZID_RPD_Bipod" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Mag_RPD_RPD_100Rnd" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_RPK16">
+		<attachments chance="1.00">
+			<item name="TK_RPK16_550mm_Barrel" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_RPK16_Izhmash_Hndgrd" chance="1.00">
+				<attachments chance="1.00">
+					<item name="TK_All_Bcm_Mod_3_Foregrip" chance="1.00" />
+				</attachments>
+			</item>
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_RPK16_Izhmash_Tube_Bttstck" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_AR15_Izhmash_AK12_Rpk16_Bttstck" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_AK12_Izhmash_Rpk16_Grip" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_RPK16_Izhmash_RPK16_545x39_Muzzle" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Mag_RPK16_95Rnd" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_RSASS">
+		<attachments chance="1.00">
+			<item name="TK_Mag_AR10_KAC_20Rnd" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_RSh12">
+		<attachments chance="1.00">
+			<item name="TK_RSh12_KBP_Grip" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Mag_RSh12_5Rnd" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_Radian">
+		<attachments chance="1.00">
+			<item name="TK_AR15_Radian_Model1_Upper" chance="1.00">
+				<attachments chance="1.00">
+					<item name="TK_EOTech_EXPS3_Optic" chance="1.00" />
+				</attachments>
+			</item>
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_AR15_Ba_Hanson_Carbine_PRO_406mm_Barrel" chance="1.00">
+				<attachments chance="1.00">
+					<item name="TK_AR15_Aeroknox_Butterfly_Muzzle_Brake_556x45_Compensator" chance="1.00" />
+				</attachments>
+			</item>
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_AR15_Radian_Model1_M_Lok_14_Inch_Hndgrd" chance="1.00">
+				<attachments chance="1.00">
+					<item name="TK_M_Lok_Bcm_Mod_3_Foregrip" chance="1.00" />
+				</attachments>
+			</item>
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_AR15_SI_Adv_Receiver_Extension_StockAdapter" chance="1.00">
+				<attachments chance="1.00">
+					<item name="TK_AR15_Magpul_Moe_Carbine_Bttstck" chance="1.00" />
+				</attachments>
+			</item>
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_AR15_Magpul_MOE_Grip" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Mag_STANAG_Colt_30Rnd" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_Rhino">
+		<attachments chance="1.00">
+			<item name="TK_Rhino_Chiappa_Wood_Grip" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Mag_Rhino_Chiappa_6Rnd" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_SA58">
+		<attachments chance="1.00">
+			<item name="TK_SA58_Quad_Rail_Hndgrd" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_AR15_Colt_Stock_Tube_Sa58_StockAdapter" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_AR15_Magpul_Moe_Carbine_Sa58_Bttstck" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_SA58_SAW_Grip" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Sa58_Ds_Arms_Trident_Flash_Hider_762x51_Muzzle" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Mag_FAL_DS_Arms_SA58_20Rnd" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_SAIGA9">
+		<attachments chance="1.00">
+			<item name="TK_Saiga_9_Izhmash_Saiga_9_9x19_Muzzle" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_EOTech_EXPS3_Optic" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Mag_Saiga9_30Rnd" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_SAKO">
+		<attachments chance="1.00">
+			<item name="TK_SAKO_TRG_M10_685mm_86x70_Barrel" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_TRG_Sako_M10_Forend_15_Inch_Hndgrd" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Sako_TRG_22_42_M10_Muzzle_Brake_86x70_Compensator" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Mag_SAKO_TRG_M10_8Rnd" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_SKS">
+		<attachments chance="1.00">
+			<item name="TK_Dovetail_EKB_OKP7_Dovetail_Optic" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_SP81">
+	</type>
+	<type name="TK_SPEAR">
+		<attachments chance="1.00">
+			<item name="TK_SPEAR_SIG_MCX_Upper_Upper" chance="1.00">
+				<attachments chance="1.00">
+					<item name="TK_EOTech_EXPS3_Optic" chance="1.00" />
+				</attachments>
+			</item>
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_SPEAR_SIG_MCX_330mm_68x51_Barrel" chance="1.00">
+				<attachments chance="1.00">
+					<item name="TK_AR10_SIG_Clutch_Lok_QD_Flash_Hider_68x51_Muzzle" chance="1.00" />
+				</attachments>
+			</item>
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Mcx_SIG_Spear_M_Lok_Hndgrd" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_AR15_MOE_SLK_Bttstck" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_AR15_SIG_RA_Grip" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_SPEAR_SIG_Hammer" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_SPEAR_SIG_Trigger" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_SPEAR_SIG_Selector" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Mag_SPEAR_20Rnd" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_SR1MP">
+		<attachments chance="1.00">
+			<item name="TK_Mag_SR1MP_18Rnd" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_SR25">
+		<attachments chance="1.00">
+			<item name="TK_AR10_KAC_Sr25_Urx_31_135_Inch_Hndgrd" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_AR15_Colt_Stock_Tube_Sr25_StockAdapter" chance="1.00">
+				<attachments chance="1.00">
+					<item name="TK_AR15_Lmt_Sopmod_Bttstck" chance="1.00" />
+				</attachments>
+			</item>
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_AR15_Colt_A2_Sr25_Grip" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Mag_SR25_KAC_20Rnd" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_SR2M">
+		<attachments chance="1.00">
+			<item name="TK_SR2M_Tochmash_SR2M_Stock_Bttstck" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_SR2M_Tochmash_Grip" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Mag_SR2M_20Rnd" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_SR3M">
+		<attachments chance="1.00">
+			<item name="TK_SR3M_Tochmash_Hndgrd" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_VSS_Tochmash_Wood_Bttstck" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_VAL_Tochmash_Grip" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Dovetail_EKB_OKP7_Dovetail_Optic" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Mag_VSS_VSS_Val_30Rnd" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_STM9">
+		<attachments chance="1.00">
+			<item name="TK_STM9_STMArms_Machined_9x19_Upper" chance="1.00">
+				<attachments chance="1.00">
+					<item name="TK_EOTech_EXPS3_Optic" chance="1.00" />
+				</attachments>
+			</item>
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_STM9_Tube_StockAdapter" chance="1.00">
+				<attachments chance="1.00">
+					<item name="TK_AR15_Fab_Defense_Gl_Core_Bttstck" chance="1.00" />
+				</attachments>
+			</item>
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_AR15_Dlg_123_Grip" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_STM9_STMArms_Hammer" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_STM9_STMArms_Trigger" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_STM9_STMArms_Selector" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_STM9_STMArms_BoltCatch" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_STM9_STMArms_9x19_TriggerGroup" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_All_STMArms_STM9_Muzzle_Brake_9x19_Compensator" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Mag_Glock_Big_Stick_33Rnd" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_SV98">
+		<attachments chance="1.00">
+			<item name="TK_SV98_Izhmash_Muzzle" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Mag_SV98_SV98_10Rnd" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_SVD">
+		<attachments chance="1.00">
+			<item name="TK_SVDS_Izhmash_Svd_Bttstck" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_SVDS_Izhmash_Svd_Grip" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Dovetail_EKB_OKP7_Dovetail_Optic" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Mag_SVD_10Rnd" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_SVDK">
+		<attachments chance="1.00">
+			<item name="TK_TKPD_SAD_570mm_93x64_Barrel" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_SVDS_Izhmash_Bttstck" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_SVDS_Izhmash_Grip" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Mag_SVDK_10Rnd" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_Saiga12K">
+		<attachments chance="1.00">
+			<item name="TK_Saiga12K_Hndgrd" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Saiga12_Fold_AK_Bttstck" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_AK_Izhmash_AK74_Plastic_Saiga12k_Grip" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Saiga12_12g_Muzzle" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Dovetail_EKB_OKP7_Dovetail_Optic" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Mag_Saiga12_Sb5_5Rnd" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_T5000">
+		<attachments chance="1.00">
+			<item name="TK_T5000_660mm_762x51_Barrel" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_T5000_Folding_SE_Bttstck" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_T5000_Orsis_T5000m_762x51_Muzzle" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Mag_T5000_5Rnd" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_TOZ106">
+		<attachments chance="1.00">
+			<item name="TK_TOZ106_Toz_Short_Wood_Bttstck" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_TOZ106_Toz_002_Grip" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Mag_TOZ106_MTs2001Sb3_2Rnd" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_TT">
+		<attachments chance="1.00">
+			<item name="TK_TT_PM_Laser_DTK_TT_Muzzle" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Mag_TT_8Rnd" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_TX15">
+		<attachments chance="1.00">
+			<item name="TK_AR15_Lone_Star_TX15_Lightweight_Upper" chance="1.00">
+				<attachments chance="1.00">
+					<item name="TK_EOTech_EXPS3_Optic" chance="1.00" />
+				</attachments>
+			</item>
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_AR15_457mm_Barrel" chance="1.00">
+				<attachments chance="1.00">
+					<item name="TK_AR15_Colt_USGI_A2_556x45_Muzzle" chance="1.00" />
+				</attachments>
+			</item>
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_AR15_Lone_Star_Ion_Lite_M_Lok_16_Inch_Hndgrd" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_AR15_Colt_Stock_Tube_Tx15_StockAdapter" chance="1.00">
+				<attachments chance="1.00">
+					<item name="TK_AR15_Magpul_Prs_Gen3_Bttstck" chance="1.00" />
+				</attachments>
+			</item>
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_AR15_Magpul_MOE_Tx15_Grip" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Mag_STANAG_Colt_30Rnd" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_Type20">
+		<attachments chance="1.00">
+			<item name="TK_TYPE20_Howa_330mm_556x45_Barrel" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Type20_Howa_Type20_Mlok_Hndgrd" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Type20_Howa_Bttstck" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Type20_Howa_Grip" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_AR15_Howa_Type20_556x45_Muzzle" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Mag_STANAG_Colt_30Rnd" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_UMP">
+		<attachments chance="1.00">
+			<item name="TK_UMP_200mm_1143x23_Barrel" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_UMP_HK_UMP_Bttstck" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_EOTech_EXPS3_Optic" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Mag_UMP_HK_UMP_25Rnd" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_USP">
+		<attachments chance="1.00">
+			<item name="TK_Mag_USP_HK_USP_12Rnd" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_UTES">
+		<attachments chance="1.00">
+			<item name="TK_Mag_UTES_NSV_50Rnd" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_Uzi">
+		<attachments chance="1.00">
+			<item name="TK_Uzi_Iwi_Type_6_Bttstck" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Uzi_Iwi_3_Lug_Barrel_Thread_Protector_9x19_Muzzle" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_EOTech_EXPS3_Optic" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Mag_Uzi_32Rnd" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_UziPro">
+		<attachments chance="1.00">
+			<item name="TK_Uzi_PRO_Iwi_PRO_Buttstock_Bttstck" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_MP5_HK_Noveske_Style_3_Lug_9x19_Muzzle" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Mag_UziPro_20Rnd" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_VEPR101">
+		<attachments chance="1.00">
+			<item name="TK_Dovetail_EKB_OKP7_Dovetail_Optic" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Mag_VeprHunter_VPO101_5Rnd" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_VEPR136">
+		<attachments chance="1.00">
+			<item name="TK_AK_Molot_Vepr_Km_VPO_136_Hndgrd" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_AK_Molot_Vepr_Km_VPO_136_Bttstck" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_AK_Molot_Bakelit_Grip" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Vepr136_Molot_Muzzle" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Dovetail_EKB_OKP7_Dovetail_Optic" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Mag_AK_6l10_30Rnd" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_VPO215">
+		<attachments chance="1.00">
+			<item name="TK_VPO215_600mm_366tkm_Barrel" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_VPO215_Molot_Wood_Bttstck" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Vpo215_Molot_VPO_215_Top_Rail_Optic" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Mag_VPO215_4Rnd" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_VSK94">
+		<attachments chance="1.00">
+			<item name="TK_VSK94_KBP_180mm_9x39_Barrel" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_9a91_KBP_Vsk94_Hndgrd" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_VSK94_KBP_Bttstck" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_9a91_KBP_9a91_Silencer_9x39_Suppressor" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Mag_VSK94_9A91_20Rnd" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_VSS">
+		<attachments chance="1.00">
+			<item name="TK_VSS_Tochmash_Silencer_Suppressor" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Dovetail_EKB_OKP7_Dovetail_Optic" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Mag_VSS_6L24_10Rnd" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_Val">
+		<attachments chance="1.00">
+			<item name="TK_VAL_Tochmash_Silencer_Suppressor" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Dovetail_EKB_OKP7_Dovetail_Optic" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Mag_VSS_VSS_Val_30Rnd" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_ValMod4">
+		<attachments chance="1.00">
+			<item name="TK_ValMod4_NB_Silencer_Suppressor" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Dovetail_EKB_OKP7_Dovetail_Optic" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Mag_VSS_VSS_Val_30Rnd" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_Vector">
+		<attachments chance="1.00">
+			<item name="TK_Vector_170mm_9x19_Barrel" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Vector_Kriss_Gen_2_Folding_Stock_Bttstck" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Vector_Kriss_Flash_Hider_9x19_Muzzle" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_EOTech_EXPS3_Optic" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Mag_Glock_17Rnd" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_Velociraptor">
+		<attachments chance="1.00">
+			<item name="TK_Velociraptor_Tapco_Hndgrd" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_AK_Magpul_Zhukov_S_Bttstck" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_AK_MFT_Engage_Grip" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_EOTech_EXPS3_Optic" chance="1.00" />
+		</attachments>
+		<attachments chance="1.00">
+			<item name="TK_Mag_AK_C10_30Rnd" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_416_HK_368mm_556x45_Barrel">
+		<attachments chance="1.00">
+			<item name="TK_AR15_Colt_USGI_A2_556x45_Muzzle" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_416_HK_Quad_Rail_Hndgrd">
+		<attachments chance="1.00">
+			<item name="TK_All_Bcm_Mod_3_Foregrip" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_417_HK_G28_Adjustable_Buttstock_Bttstck">
+		<attachments chance="1.00">
+			<item name="TK_417_HK_417_Adjustable_Buttstock_Cheek_Bttstck" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_417_HK_G28_Buffer_Tube_StockAdapter">
+		<attachments chance="1.00">
+			<item name="TK_417_HK_G28_Adjustable_Buttstock_Bttstck" chance="1.00">
+				<attachments chance="1.00">
+					<item name="TK_417_HK_417_Adjustable_Buttstock_Cheek_Bttstck" chance="1.00" />
+				</attachments>
+			</item>
+		</attachments>
+	</type>
+	<type name="TK_AK12_Izhmash_Hndgrd">
+		<attachments chance="1.00">
+			<item name="TK_All_Bcm_Mod_3_Foregrip" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_AK308_Izhmash_AK308_Hndgrd">
+		<attachments chance="1.00">
+			<item name="TK_All_Bcm_Mod_3_Foregrip" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_AR15_370mm_Barrel">
+		<attachments chance="1.00">
+			<item name="TK_AR15_Colt_USGI_A2_556x45_Muzzle" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_AR15_457mm_Barrel">
+		<attachments chance="1.00">
+			<item name="TK_AR15_Colt_USGI_A2_556x45_Muzzle" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_AR15_Adar_406mm_Barrel">
+		<attachments chance="1.00">
+			<item name="TK_AR15_Colt_USGI_A2_556x45_Muzzle" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_AR15_Ba_Hanson_Carbine_PRO_406mm_Barrel">
+		<attachments chance="1.00">
+			<item name="TK_AR15_Aeroknox_Butterfly_Muzzle_Brake_556x45_Compensator" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_AR15_CMMG_Mil_Spec_Tube_StockAdapter">
+		<attachments chance="1.00">
+			<item name="TK_AR15_Colt_A2_Bttstck" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_AR15_Colt_M16A2_508mm_556x45_Barrel">
+		<attachments chance="1.00">
+			<item name="TK_AR15_Colt_USGI_A2_556x45_Muzzle" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_AR15_Colt_M16_508mm_556x45_Barrel">
+		<attachments chance="1.00">
+			<item name="TK_AR15_Colt_USGI_A1_3_Prong_Flash_Hider_556x45_Muzzle" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_AR15_Colt_M4A1_Upper">
+		<attachments chance="1.00">
+			<item name="TK_EOTech_EXPS3_Optic" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_AR15_Colt_Stock_Tube_Sr25_StockAdapter">
+		<attachments chance="1.00">
+			<item name="TK_AR15_Lmt_Sopmod_Bttstck" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_AR15_Colt_Stock_Tube_StockAdapter">
+		<attachments chance="1.00">
+			<item name="TK_AR15_Colt_N1_Bttstck" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_AR15_Colt_Stock_Tube_Tx15_StockAdapter">
+		<attachments chance="1.00">
+			<item name="TK_AR15_Magpul_Prs_Gen3_Bttstck" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_AR15_HK_Enhanced_Stock_Tube_StockAdapter">
+		<attachments chance="1.00">
+			<item name="TK_AR15_HK_E1_Bttstck" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_AR15_HK_HK416A5_Upper">
+		<attachments chance="1.00">
+			<item name="TK_EOTech_EXPS3_Optic" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_AR15_Lone_Star_TX15_Lightweight_Upper">
+		<attachments chance="1.00">
+			<item name="TK_EOTech_EXPS3_Optic" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_AR15_Radian_Model1_M_Lok_14_Inch_Hndgrd">
+		<attachments chance="1.00">
+			<item name="TK_M_Lok_Bcm_Mod_3_Foregrip" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_AR15_Radian_Model1_Upper">
+		<attachments chance="1.00">
+			<item name="TK_EOTech_EXPS3_Optic" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_AR15_SI_Adv_Receiver_Extension_StockAdapter">
+		<attachments chance="1.00">
+			<item name="TK_AR15_Magpul_Moe_Carbine_Bttstck" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_MK18_Sword_Mjolnir_Upper">
+		<attachments chance="1.00">
+			<item name="TK_EOTech_EXPS3_Optic" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_MK47_CMMG_409mm_762x39_Barrel">
+		<attachments chance="1.00">
+			<item name="TK_AK_CNC_Warrior_AR15_Thread_Adapter_Muzzle" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_MK47_CMMG_MK47_Upper">
+		<attachments chance="1.00">
+			<item name="TK_EOTech_EXPS3_Optic" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_NL545_CGNL_420mm_545x39_Barrel">
+		<attachments chance="1.00">
+			<item name="TK_AK74_Izhmash_545x39_Muzzle" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_RPK16_Izhmash_Hndgrd">
+		<attachments chance="1.00">
+			<item name="TK_All_Bcm_Mod_3_Foregrip" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_SPEAR_SIG_MCX_330mm_68x51_Barrel">
+		<attachments chance="1.00">
+			<item name="TK_AR10_SIG_Clutch_Lok_QD_Flash_Hider_68x51_Muzzle" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_SPEAR_SIG_MCX_Upper_Upper">
+		<attachments chance="1.00">
+			<item name="TK_EOTech_EXPS3_Optic" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_STM9_STMArms_Machined_9x19_Upper">
+		<attachments chance="1.00">
+			<item name="TK_EOTech_EXPS3_Optic" chance="1.00" />
+		</attachments>
+	</type>
+	<type name="TK_STM9_Tube_StockAdapter">
+		<attachments chance="1.00">
+			<item name="TK_AR15_Fab_Defense_Gl_Core_Bttstck" chance="1.00" />
+		</attachments>
+	</type>
+
+</spawnabletypes>

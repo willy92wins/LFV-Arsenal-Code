@@ -1,0 +1,22 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+class SR1MP { icono = "LFV_Arsenal/GUI/icons/armas/sr1mp.paa"; };

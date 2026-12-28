@@ -1,0 +1,20 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+class ASH12 { icono="LFV_Arsenal/GUI/icons/armas/ash12.paa"; };

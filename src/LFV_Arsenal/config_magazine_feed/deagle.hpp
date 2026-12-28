@@ -1,0 +1,19 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+class TK_Mag_DeagleL5_7Rnd { feed="pistol127x33"; calibers="127x33"; };

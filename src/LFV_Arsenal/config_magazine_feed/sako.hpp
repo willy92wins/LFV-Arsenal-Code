@@ -1,0 +1,22 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+class TK_Mag_SAKO_TRG_M10_8Rnd { feed="sako8"; calibers="86x70"; };

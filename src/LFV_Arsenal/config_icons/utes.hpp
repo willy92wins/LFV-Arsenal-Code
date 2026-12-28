@@ -1,0 +1,20 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+class UTES { icono = "LFV_Arsenal/GUI/icons/armas/utes.paa"; };

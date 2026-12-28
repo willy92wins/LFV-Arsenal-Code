@@ -1,0 +1,150 @@
+ImageSetClass {
+ Name "lfv_slots"
+ RefSize 1024 1024
+ Textures {
+  ImageSetTextureClass {
+   mpix 1
+   path "LFV_Arsenal/GUI/imagesets/lfv_slots.paa"
+  }
+ }
+ Images {
+  ImageSetDefClass slot_barrel {
+   Name "slot_barrel"
+   Pos 0 0
+   Size 128 128
+   Flags 0
+  }
+  ImageSetDefClass slot_muzzle {
+   Name "slot_muzzle"
+   Pos 128 0
+   Size 128 128
+   Flags 0
+  }
+  ImageSetDefClass slot_handguard {
+   Name "slot_handguard"
+   Pos 256 0
+   Size 128 128
+   Flags 0
+  }
+  ImageSetDefClass slot_stock_adapter {
+   Name "slot_stock_adapter"
+   Pos 384 0
+   Size 128 128
+   Flags 0
+  }
+  ImageSetDefClass slot_stock {
+   Name "slot_stock"
+   Pos 512 0
+   Size 128 128
+   Flags 0
+  }
+  ImageSetDefClass slot_pistolgrip {
+   Name "slot_pistolgrip"
+   Pos 640 0
+   Size 128 128
+   Flags 0
+  }
+  ImageSetDefClass slot_upper_receiver {
+   Name "slot_upper_receiver"
+   Pos 768 0
+   Size 128 128
+   Flags 0
+  }
+  ImageSetDefClass slot_trigger {
+   Name "slot_trigger"
+   Pos 896 0
+   Size 128 128
+   Flags 0
+  }
+  ImageSetDefClass slot_trigger_group {
+   Name "slot_trigger_group"
+   Pos 0 128
+   Size 128 128
+   Flags 0
+  }
+  ImageSetDefClass slot_hammer {
+   Name "slot_hammer"
+   Pos 128 128
+   Size 128 128
+   Flags 0
+  }
+  ImageSetDefClass slot_selector {
+   Name "slot_selector"
+   Pos 256 128
+   Size 128 128
+   Flags 0
+  }
+  ImageSetDefClass slot_bolt_catch {
+   Name "slot_bolt_catch"
+   Pos 384 128
+   Size 128 128
+   Flags 0
+  }
+  ImageSetDefClass slot_mag_release {
+   Name "slot_mag_release"
+   Pos 512 128
+   Size 128 128
+   Flags 0
+  }
+  ImageSetDefClass slot_receiver_optic {
+   Name "slot_receiver_optic"
+   Pos 640 128
+   Size 128 128
+   Flags 0
+  }
+  ImageSetDefClass slot_hg_rail_top {
+   Name "slot_hg_rail_top"
+   Pos 768 128
+   Size 128 128
+   Flags 0
+  }
+  ImageSetDefClass slot_hg_optic {
+   Name "slot_hg_optic"
+   Pos 896 128
+   Size 128 128
+   Flags 0
+  }
+  ImageSetDefClass slot_foregrip {
+   Name "slot_foregrip"
+   Pos 0 256
+   Size 128 128
+   Flags 0
+  }
+  ImageSetDefClass slot_bipod {
+   Name "slot_bipod"
+   Pos 128 256
+   Size 128 128
+   Flags 0
+  }
+  ImageSetDefClass slot_tactical {
+   Name "slot_tactical"
+   Pos 256 256
+   Size 128 128
+   Flags 0
+  }
+  ImageSetDefClass slot_tactical_battery {
+   Name "slot_tactical_battery"
+   Pos 384 256
+   Size 128 128
+   Flags 0
+  }
+  ImageSetDefClass slot_optic_battery {
+   Name "slot_optic_battery"
+   Pos 512 256
+   Size 128 128
+   Flags 0
+  }
+  ImageSetDefClass slot_magazine {
+   Name "slot_magazine"
+   Pos 640 256
+   Size 128 128
+   Flags 0
+  }
+  ImageSetDefClass slot_stock_pad {
+   Name "slot_stock_pad"
+   Pos 768 256
+   Size 128 128
+   Flags 0
+  }
+ }
+}

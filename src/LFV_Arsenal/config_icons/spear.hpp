@@ -1,0 +1,19 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+class SPEAR { icono = "LFV_Arsenal/GUI/icons/armas/spear.paa"; };

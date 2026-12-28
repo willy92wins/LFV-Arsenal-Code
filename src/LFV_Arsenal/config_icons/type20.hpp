@@ -1,0 +1,22 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+class Type20 { icono="LFV_Arsenal/GUI/icons/armas/type20.paa"; };

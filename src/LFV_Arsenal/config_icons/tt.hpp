@@ -1,0 +1,22 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+class TT { icono = "LFV_Arsenal/GUI/icons/armas/tt.paa"; };

@@ -1,0 +1,24 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+class KS23 { icono = "LFV_Arsenal/GUI/icons/armas/ks23.paa"; };
