@@ -517,7 +517,7 @@ class TK_AKM extends AKM
 		kit.Insert("TK_AK_Izhmash_AKM_Wood_Bttstck");
 		kit.Insert("TK_AK_Izhmash_AKM_Bakelit_Grip");
 		kit.Insert("TK_AK_Izhmash_AKM_762x39_Muzzle");
-		kit.Insert("TK_Dovetail_EKB_OKP7_Dovetail_Optic");
+		kit.Insert("TK_AKM_EKB_OKP7_Dovetail_Optic");
 		LFV_DebugSpawn.Poblar(this, kit, "TK_Mag_AK_6l10_30Rnd");
 	}
 };
@@ -530,7 +530,7 @@ class TK_AKMS extends AKM
 		kit.Insert("TK_AKMS_Izhmash_Bttstck");
 		kit.Insert("TK_AK_Izhmash_AKM_Bakelit_Akms_Grip");
 		kit.Insert("TK_AK_Izhmash_AKM_762x39_Muzzle");
-		kit.Insert("TK_Dovetail_EKB_OKP7_Dovetail_Optic");
+		kit.Insert("TK_AKMS_EKB_OKP7_Dovetail_Optic");
 		LFV_DebugSpawn.Poblar(this, kit, "TK_Mag_AK_6l10_30Rnd");
 	}
 };
@@ -544,7 +544,7 @@ class TK_AKS74 extends AK74
 		kit.Insert("TK_AKS74_Izhmash_Bttstck");
 		kit.Insert("TK_AKS74_Izhmash_Bakelit_Grip");
 		kit.Insert("TK_AK74_Izhmash_545x39_Aks74_Muzzle");
-		kit.Insert("TK_Dovetail_EKB_OKP7_Dovetail_Optic");
+		kit.Insert("TK_AKS74_EKB_OKP7_Dovetail_Optic");
 		LFV_DebugSpawn.Poblar(this, kit, "TK_Mag_AK74_6l20_30Rnd");
 	}
 };
@@ -599,7 +599,7 @@ class TK_AVT40 extends SVD_Base
 		array<string> kit = new array<string>;
 		kit.Insert("TK_AVT40_TOZ_Wood_Bttstck");
 		kit.Insert("TK_SVT40_TOZ_762x54r_Muzzle");
-		kit.Insert("TK_Dovetail_EKB_OKP7_Dovetail_Optic");
+		kit.Insert("TK_AVT40_EKB_OKP7_Dovetail_Optic");
 		LFV_DebugSpawn.Poblar(this, kit, "TK_Mag_SVT40_10Rnd");
 	}
 };
@@ -1298,7 +1298,7 @@ class TK_SKS extends SKS_Base
 	override void OnDebugSpawn()
 	{
 		array<string> kit = new array<string>;
-		kit.Insert("TK_Dovetail_EKB_OKP7_Dovetail_Optic");
+		kit.Insert("TK_SKS_EKB_OKP7_Dovetail_Optic");
 		LFV_DebugSpawn.Poblar(this, kit, "");
 	}
 };
@@ -1562,7 +1562,7 @@ class TK_VEPR136 extends AKM
 		kit.Insert("TK_AK_Molot_Vepr_Km_VPO_136_Bttstck");
 		kit.Insert("TK_AK_Molot_Bakelit_Grip");
 		kit.Insert("TK_Vepr136_Molot_Muzzle");
-		kit.Insert("TK_Dovetail_EKB_OKP7_Dovetail_Optic");
+		kit.Insert("TK_VEPR136_EKB_OKP7_Dovetail_Optic");
 		LFV_DebugSpawn.Poblar(this, kit, "TK_Mag_AK_6l10_30Rnd");
 	}
 };

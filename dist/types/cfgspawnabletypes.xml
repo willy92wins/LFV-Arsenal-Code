@@ -272,7 +272,7 @@
 			<item name="TK_AK_Izhmash_AKM_762x39_Muzzle" chance="1.00" />
 		</attachments>
 		<attachments chance="1.00">
-			<item name="TK_Dovetail_EKB_OKP7_Dovetail_Optic" chance="1.00" />
+			<item name="TK_AKM_EKB_OKP7_Dovetail_Optic" chance="1.00" />
 		</attachments>
 		<attachments chance="1.00">
 			<item name="TK_Mag_AK_6l10_30Rnd" chance="1.00" />
@@ -289,7 +289,7 @@
 			<item name="TK_AK_Izhmash_AKM_762x39_Muzzle" chance="1.00" />
 		</attachments>
 		<attachments chance="1.00">
-			<item name="TK_Dovetail_EKB_OKP7_Dovetail_Optic" chance="1.00" />
+			<item name="TK_AKMS_EKB_OKP7_Dovetail_Optic" chance="1.00" />
 		</attachments>
 		<attachments chance="1.00">
 			<item name="TK_Mag_AK_6l10_30Rnd" chance="1.00" />
@@ -309,7 +309,7 @@
 			<item name="TK_AK74_Izhmash_545x39_Aks74_Muzzle" chance="1.00" />
 		</attachments>
 		<attachments chance="1.00">
-			<item name="TK_Dovetail_EKB_OKP7_Dovetail_Optic" chance="1.00" />
+			<item name="TK_AKS74_EKB_OKP7_Dovetail_Optic" chance="1.00" />
 		</attachments>
 		<attachments chance="1.00">
 			<item name="TK_Mag_AK74_6l20_30Rnd" chance="1.00" />
@@ -367,7 +367,7 @@
 			<item name="TK_SVT40_TOZ_762x54r_Muzzle" chance="1.00" />
 		</attachments>
 		<attachments chance="1.00">
-			<item name="TK_Dovetail_EKB_OKP7_Dovetail_Optic" chance="1.00" />
+			<item name="TK_AVT40_EKB_OKP7_Dovetail_Optic" chance="1.00" />
 		</attachments>
 		<attachments chance="1.00">
 			<item name="TK_Mag_SVT40_10Rnd" chance="1.00" />
@@ -1332,7 +1332,7 @@
 	</type>
 	<type name="TK_SKS">
 		<attachments chance="1.00">
-			<item name="TK_Dovetail_EKB_OKP7_Dovetail_Optic" chance="1.00" />
+			<item name="TK_SKS_EKB_OKP7_Dovetail_Optic" chance="1.00" />
 		</attachments>
 	</type>
 	<type name="TK_SP81">
@@ -1681,7 +1681,7 @@
 			<item name="TK_Vepr136_Molot_Muzzle" chance="1.00" />
 		</attachments>
 		<attachments chance="1.00">
-			<item name="TK_Dovetail_EKB_OKP7_Dovetail_Optic" chance="1.00" />
+			<item name="TK_VEPR136_EKB_OKP7_Dovetail_Optic" chance="1.00" />
 		</attachments>
 		<attachments chance="1.00">
 			<item name="TK_Mag_AK_6l10_30Rnd" chance="1.00" />

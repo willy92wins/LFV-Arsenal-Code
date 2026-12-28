@@ -1580,6 +1580,12 @@ class CfgLFVArsenal
 			#include "config_icons\att_optic.hpp"
 			class TK_AK10x_EKB_OKP7_Dovetail_Optic { icono = "set:dayz_inventory image:weaponoptics"; };
 			class TK_SVD_EKB_OKP7_Dovetail_Optic { icono = "set:dayz_inventory image:weaponoptics"; };
+			class TK_AKMS_EKB_OKP7_Dovetail_Optic { icono = "set:dayz_inventory image:weaponoptics"; };
+			class TK_AKM_EKB_OKP7_Dovetail_Optic { icono = "set:dayz_inventory image:weaponoptics"; };
+			class TK_AKS74_EKB_OKP7_Dovetail_Optic { icono = "set:dayz_inventory image:weaponoptics"; };
+			class TK_AVT40_EKB_OKP7_Dovetail_Optic { icono = "set:dayz_inventory image:weaponoptics"; };
+			class TK_SKS_EKB_OKP7_Dovetail_Optic { icono = "set:dayz_inventory image:weaponoptics"; };
+			class TK_VEPR136_EKB_OKP7_Dovetail_Optic { icono = "set:dayz_inventory image:weaponoptics"; };
 			class TK_SR3M_EKB_OKP7_Dovetail_Optic { icono = "set:dayz_inventory image:weaponoptics"; };
 			class TK_Saiga12K_EKB_OKP7_Dovetail_Optic { icono = "set:dayz_inventory image:weaponoptics"; };
 			class TK_VEPR101_EKB_OKP7_Dovetail_Optic { icono = "set:dayz_inventory image:weaponoptics"; };

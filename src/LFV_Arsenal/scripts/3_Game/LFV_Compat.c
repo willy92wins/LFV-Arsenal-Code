@@ -216,7 +216,13 @@ class LFV_Compat
 			&& sightType != "TK_Saiga12K_EKB_OKP7_Dovetail_Optic"
 			&& sightType != "TK_VEPR101_EKB_OKP7_Dovetail_Optic"
 			&& sightType != "TK_VSS_EKB_OKP7_Dovetail_Optic"
-			&& sightType != "TK_Val_EKB_OKP7_Dovetail_Optic") return true;
+			&& sightType != "TK_Val_EKB_OKP7_Dovetail_Optic"
+			&& sightType != "TK_AKMS_EKB_OKP7_Dovetail_Optic"
+			&& sightType != "TK_AKM_EKB_OKP7_Dovetail_Optic"
+			&& sightType != "TK_AKS74_EKB_OKP7_Dovetail_Optic"
+			&& sightType != "TK_AVT40_EKB_OKP7_Dovetail_Optic"
+			&& sightType != "TK_SKS_EKB_OKP7_Dovetail_Optic"
+			&& sightType != "TK_VEPR136_EKB_OKP7_Dovetail_Optic") return true;
 		string expectedSight = "";
 		if (rootType == "TK_AK101" || rootType == "TK_AK102" || rootType == "TK_AK103" || rootType == "TK_AK104")
 			expectedSight = "TK_AK10x_EKB_OKP7_Dovetail_Optic";
@@ -234,6 +240,20 @@ class LFV_Compat
 			expectedSight = "TK_VSS_EKB_OKP7_Dovetail_Optic";
 		if (rootType == "TK_Val" || rootType == "TK_ValMod4")
 			expectedSight = "TK_Val_EKB_OKP7_Dovetail_Optic";
+		if (rootType == "TK_VPO136") rootType = "TK_VEPR136";
+		if (rootType == "TK_sks") rootType = "TK_SKS";
+		if (rootType == "TK_AKMS")
+			expectedSight = "TK_AKMS_EKB_OKP7_Dovetail_Optic";
+		if (rootType == "TK_AKM")
+			expectedSight = "TK_AKM_EKB_OKP7_Dovetail_Optic";
+		if (rootType == "TK_AKS74")
+			expectedSight = "TK_AKS74_EKB_OKP7_Dovetail_Optic";
+		if (rootType == "TK_AVT40")
+			expectedSight = "TK_AVT40_EKB_OKP7_Dovetail_Optic";
+		if (rootType == "TK_SKS")
+			expectedSight = "TK_SKS_EKB_OKP7_Dovetail_Optic";
+		if (rootType == "TK_VEPR136")
+			expectedSight = "TK_VEPR136_EKB_OKP7_Dovetail_Optic";
 		if (sightType == "TK_Dovetail_EKB_OKP7_Dovetail_Optic") return expectedSight == "";
 		return receiverSlot && sightType == expectedSight;
 	}
