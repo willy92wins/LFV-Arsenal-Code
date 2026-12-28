@@ -579,7 +579,9 @@ class LFV_HandguardSlotExclusivity
 		string varianteAkms = "TK_AKMS_Izhmash_Akmsn_Bttstck";
 
 		bool fueraDeG36 = attachment.GetType() == LFV_Compat.STOCK_G36_STD && host.GetType() != "TK_G36";
-		if (slotId == s_SlotStock && ((attachment.GetType() == varianteAkms && host.GetType() != "TK_AKMS") || fueraDeG36))
+		string armaCulata = LFV_Compat.FactoryStockHost(attachment.GetType());
+		bool fueraDeSerie = armaCulata != "" && host.GetType() != armaCulata;
+		if (slotId == s_SlotStock && ((attachment.GetType() == varianteAkms && host.GetType() != "TK_AKMS") || fueraDeG36 || fueraDeSerie))
 		{
 			if (host.IsStoreLoad() || attachment.IsStoreLoad()) return true;
 			GameInventory fijacion = host.GetInventory();
@@ -843,6 +845,16 @@ class LFV_HandguardSlotExclusivity
 			if (otherUpper && otherUpper.GetType() == LFV_Compat.HKV_RED) missingSeat = true;
 		}
 		if (!LFV_Compat.FitsOKP7(host.GetType(), attachment.GetType(), InventorySlots.IsSlotIdValid(slotId) && slotId == s_SlotReceiverOptic)) missingSeat = true;
+
+
+		if (slotId == s_SlotReceiverOptic && host.GetType() == "TK_VEPR136")
+		{
+			string baseVepr = attachment.GetType();
+			if (baseVepr == "TK_AGS_NPZ_PAG17_2_7x_Optic" || baseVepr == "TK_Dovetail_KOMZ_Rusak_Optic")
+				missingSeat = true;
+			if (baseVepr == "TK_AK_Tactica_Tula_10000_Mount" || baseVepr == "TK_Dovetail_Sag_SVD_Low_Sidemount_Mount" || baseVepr == "TK_TOZ_106_Noname_Dovetail_Mount_Mount")
+				missingSeat = true;
+		}
 		if (slotId == s_SlotHGRailTop)
 		{
 			if (host.GetType() == "TK_SR2M")
@@ -1084,6 +1096,34 @@ class LFV_HandguardSlotExclusivity
 			GameInventory urxInv = urxRail.GetInventory();
 			if (urxInv && urxInv.FindAttachment(s_SlotForegrip) && urxInv.FindAttachment(s_SlotBipod)) missingSeat = true;
 		}
+
+
+		if (g_Game && (host.GetType() == "TK_9A91" || host.GetType() == "TK_SR3M"))
+		{
+			int idPistoletePDW = LFV_AssemblyConfig.SlotIdByKey("pistolgrip");
+			if (InventorySlots.IsSlotIdValid(idPistoletePDW) && InventorySlots.IsSlotIdValid(s_SlotStock) && (slotId == idPistoletePDW || slotId == s_SlotStock))
+			{
+				GameInventory equipoPDW = host.GetInventory();
+				if (!equipoPDW) missingSeat = true;
+				else
+				{
+
+
+					if (host.GetType() == "TK_SR3M")
+					{
+						EntityAI pistoletePDW = attachment;
+						if (slotId == s_SlotStock) pistoletePDW = equipoPDW.FindAttachment(idPistoletePDW);
+						if (pistoletePDW && pistoletePDW.GetType() == "TK_9A91_KBP_Grip") missingSeat = true;
+					}
+					EntityAI culataPDW = attachment;
+					if (slotId == idPistoletePDW) culataPDW = equipoPDW.FindAttachment(s_SlotStock);
+					if (culataPDW && (culataPDW.GetType() == "TK_VSS_Tochmash_Wood_Bttstck" || culataPDW.GetType() == "TK_VSK94_KBP_Bttstck"))
+					{
+						if (slotId == idPistoletePDW || equipoPDW.FindAttachment(idPistoletePDW)) missingSeat = true;
+					}
+				}
+			}
+		}
 		if (missingSeat && !host.IsStoreLoad() && !attachment.IsStoreLoad())
 		{
 			GameInventory current = host.GetInventory();
@@ -1131,8 +1171,118 @@ class LFV_HandguardSlotExclusivity
 				string modeloCulata = attachment.GetType();
 				bool culataScarFde = modeloCulata == "TK_Mk16_FN_Scar_Folding_Stock_FDE_Bttstck";
 				bool culataPkPlastica = modeloCulata == "TK_PK_ZID_Plastic_Bttstck";
-				bool alternativaMedida = slotId == s_SlotStock && ((receptor == "TK_MK17" && culataScarFde) || (receptor == "TK_PKM" && culataPkPlastica));
-				if (conCantoneraDirecta || ((piezaDeSerie != "" || culataScarFde || culataPkPlastica) && modeloCulata != piezaDeSerie && !alternativaMedida))
+				bool alternativaMedida = slotId == s_SlotStock && ((receptor == "TK_MK17" && (culataScarFde || modeloCulata == "TK_MK17_FN_Scar_Complete_Bttstck")) || (receptor == "TK_PKM" && culataPkPlastica));
+
+
+				bool asientoAjeno = false;
+				if (slotId == s_SlotStock && Weapon_Base.Cast(host))
+				{
+					if (modeloCulata.IndexOf("TK_AR15_Izhmash_AK12_") == 0)
+						asientoAjeno = receptor != "TK_AK12" && receptor != "TK_AK308" && receptor != "TK_RPK16";
+					else if (modeloCulata == "TK_DVL10_Lobaev_Bttstck")
+						asientoAjeno = receptor != "TK_DVL10";
+					else if (modeloCulata == "TK_9A91_KBP_Bttstck")
+						asientoAjeno = receptor != "TK_9A91" && receptor != "TK_VSK94";
+					else if (modeloCulata == "TK_SVDS_Izhmash_Bttstck" || modeloCulata == "TK_T5000_Folding_SE_Bttstck")
+						asientoAjeno = receptor != "TK_SVDK" && receptor != "TK_DVL10" && receptor != "TK_T5000";
+					else if (modeloCulata == "TK_MP155_Izhmeh_MonteCarlo_Walnut_Bttstck" || modeloCulata == "TK_Saiga12_Fold_AK_Bttstck" || modeloCulata == "TK_MC255_CKIB_255_Wood_Bttstck")
+					{
+						bool baseCorta = receptor == "TK_AA12" || receptor == "TK_MP155";
+						bool basePlegable = receptor == "TK_Saiga12K" && modeloCulata != "TK_MP155_Izhmeh_MonteCarlo_Walnut_Bttstck";
+						bool baseMadera = (receptor == "TK_MC255" || receptor == "TK_KS23") && modeloCulata == "TK_MC255_CKIB_255_Wood_Bttstck";
+						asientoAjeno = !baseCorta && !basePlegable && !baseMadera;
+					}
+					else if (modeloCulata == "TK_Mosin_Promag_Archangel_Opfor_Prs_Bttstck" || modeloCulata == "TK_Vpo215_Molot_VPO_215_Tactical_Chassis_Bttstck")
+					{
+
+
+						asientoAjeno = (receptor == "TK_Mosin" || receptor == "TK_VPO215");
+					}
+					else if (modeloCulata.IndexOf("TK_590_") == 0 || modeloCulata.IndexOf("TK_870_") == 0)
+					{
+
+
+						bool tipoSga = modeloCulata.IndexOf("_Magpul_Sga_") > 0;
+						bool tipoRaptor = modeloCulata.IndexOf("_Raptor_") > 0;
+						bool baseBenelli = receptor == "TK_M3S90" || receptor == "TK_M3S90_Tube";
+						if (receptor == "TK_M870" || receptor == "TK_M590" || receptor == "TK_TOZ106")
+							asientoAjeno = modeloCulata != "TK_870_Remington_SPS_Bttstck";
+						else if (baseBenelli)
+							asientoAjeno = tipoSga || tipoRaptor;
+						else if (receptor == "TK_MR133" || receptor == "TK_MR153")
+							asientoAjeno = tipoSga;
+						else if (receptor == "TK_KS23" && modeloCulata.IndexOf("TK_870_") == 0)
+							asientoAjeno = tipoSga || tipoRaptor;
+					}
+					else if (receptor == "TK_RPD")
+					{
+
+
+						if (modeloCulata.IndexOf("TK_AK_") == 0)
+						{
+							asientoAjeno = modeloCulata.IndexOf("_Adapter_") >= 0 || modeloCulata.IndexOf("_Lock_") >= 0 || modeloCulata.IndexOf("_Monolit_") >= 0;
+							if (modeloCulata.IndexOf("TK_AK_Caa_Akts") == 0 || modeloCulata.IndexOf("TK_AK_Fab_Defense_Uas_") == 0 || modeloCulata.IndexOf("TK_AK_Kiba_Frame") == 0 || modeloCulata.IndexOf("TK_AK_Promag_") == 0 || modeloCulata == "TK_AK_Izhmash_AK_Evo_Bttstck") asientoAjeno = true;
+						}
+						else if (modeloCulata.IndexOf("TK_AK74_Izhmash_AK74_") == 0)
+							asientoAjeno = modeloCulata == "TK_AK74_Izhmash_AK74_Plastic_Bttstck" || modeloCulata == "TK_AK74_Izhmash_AK74_Plum_Bttstck";
+						else
+							asientoAjeno = modeloCulata == "TK_AK74M_Izhmash_AK74M_Ak104_Bttstck" || modeloCulata.IndexOf("TK_AKMS_Fab_Defence_") == 0 || modeloCulata.IndexOf("TK_Fab_Fab_Defence_Uas_") == 0;
+					}
+					else if (receptor == "TK_AK12" && modeloCulata.IndexOf("TK_AK_") == 0)
+						asientoAjeno = modeloCulata.IndexOf("_Monolit_") > 0 || modeloCulata == "TK_AK_JMAC_Rsa_1913_Adapter_Bttstck" || modeloCulata == "TK_AK_Zenit_Pt_3_Lock_Bttstck";
+					else if (receptor == "TK_TOZ106" || receptor == "TK_M870")
+					{
+
+
+						asientoAjeno = modeloCulata.IndexOf("TK_MR133_") == 0 || modeloCulata.IndexOf("TK_TOZ_106_") == 0 || modeloCulata == "TK_M590_Bttstck";
+						if (modeloCulata == "TK_M3_Benelli_Pistol_Grip_Synthetic_Stock_Bttstck" || modeloCulata == "TK_KS23_TOZ_Metal_Bttstck" || modeloCulata == "TK_Ks23_TOZ_Ks23_Wood_Bttstck") asientoAjeno = true;
+					}
+					else if (receptor == "TK_M590")
+						asientoAjeno = modeloCulata == "TK_Mr133_Pistol_Plastic_Bttstck" || modeloCulata == "TK_Ks23_TOZ_Ks23_Wood_Bttstck";
+					else if (receptor == "TK_M3S90" || receptor == "TK_M3S90_Tube")
+						asientoAjeno = modeloCulata == "TK_Ks23_TOZ_Ks23_Wood_Bttstck";
+				}
+				else if (slotId == s_SlotBarrel && (receptor == "TK_RPD" || receptor == "TK_MP18"))
+				{
+
+
+					if (receptor == "TK_RPD") asientoAjeno = modeloCulata == "TK_AK_Rifle_Dynamics_292mm_762x39_Barrel";
+					else asientoAjeno = modeloCulata == "TK_DVL10_M2_660mm_Barrel" || modeloCulata == "TK_M700_Remington_Heavy_660mm_Barrel" || modeloCulata == "TK_T5000_660mm_762x51_Barrel";
+				}
+				else if (slotId == s_SlotBarrel)
+				{
+
+					if (modeloCulata == "TK_AR15_260mm_556x45_Barrel") asientoAjeno = receptor != "TK_MDR";
+					else if (modeloCulata == "TK_870_Remington_508mm_12g_Barrel") asientoAjeno = receptor == "TK_MP155" || receptor == "TK_MC255";
+					else if (modeloCulata == "TK_M590_508mm_12g_Barrel") asientoAjeno = receptor == "TK_MP155";
+				}
+				else if (slotId == LFV_AssemblyConfig.SlotIdByKey("pistolgrip") && Weapon_Base.Cast(host))
+				{
+
+					if (receptor == "TK_AXMC") asientoAjeno = modeloCulata == "TK_Ax_Gtac_Ax_Pistol_Grip_Adapter_Pb_Grip";
+					else if (receptor == "TK_SVD") asientoAjeno = modeloCulata == "TK_SVD_S_Lynxarms_SVD_S_To_AK_Adapter_Grip";
+					else if (modeloCulata == "TK_AK_Custom_Guns_AK_To_AR15_Cg101_Adapter_Grip" && receptor.IndexOf("TK_") == 0)
+						asientoAjeno = !attachment.GetInventory() || !attachment.GetInventory().HasAttachmentSlot(slotId);
+				}
+				else if (slotId == s_SlotHandguard && modeloCulata == "TK_Velociraptor_Tapco_Hndgrd")
+					asientoAjeno = receptor == "TK_AK12" || receptor == "TK_AK308" || receptor == "TK_RPK16";
+				else if (slotId == s_SlotMuzzle && Weapon_Base.Cast(host))
+				{
+
+
+					if (modeloCulata.IndexOf("TK_Uzi_Iwi_") == 0)
+					{
+						bool tuercaUzi = modeloCulata.IndexOf("_Retaining_Nut_") > 0;
+						bool camisaUzi = modeloCulata.IndexOf("_Short_Vented_Barrel_Shroud_") > 0;
+						if (receptor == "TK_MPX" || receptor == "TK_Vector") asientoAjeno = tuercaUzi || camisaUzi;
+						else if (receptor == "TK_SAIGA9") asientoAjeno = tuercaUzi;
+					}
+					else if (modeloCulata == "TK_MP9_BT_Supressor_Mount_9x19_Muzzle")
+						asientoAjeno = receptor == "TK_MPX" || receptor == "TK_Uzi" || receptor == "TK_Vector";
+					else if (modeloCulata == "TK_AR15_SAI_Jail_Break_556x45_Muzzle")
+						asientoAjeno = receptor == "TK_AUG" || receptor == "TK_G36";
+				}
+				if (asientoAjeno || conCantoneraDirecta || ((piezaDeSerie != "" || culataScarFde || culataPkPlastica) && modeloCulata != piezaDeSerie && !alternativaMedida))
 				{
 					if (host.IsStoreLoad() || attachment.IsStoreLoad()) return true;
 					GameInventory existente = host.GetInventory();
@@ -1590,7 +1740,8 @@ modded class ItemBase
 		if (LFV_HandguardSlotExclusivity.IsBlockedByPeer(this, slotId, false))
 			return false;
 #endif
-		return true;
+		if (!g_Game) return true;
+		return LFV_AssemblyService.AllowsFreshAssembly(this, attachment, slotId);
 	}
 };
 #ifdef SERVER

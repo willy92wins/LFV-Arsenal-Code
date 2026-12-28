@@ -521,6 +521,57 @@ class LFV_AssemblyService
 
 
 
+
+	static bool AllowsFreshAssembly(EntityAI host, EntityAI incoming, int slotId)
+	{
+		if (!host || !incoming || !InventorySlots.IsSlotIdValid(slotId)) return true;
+		if (host.IsStoreLoad() || incoming.IsStoreLoad() || incoming.IsMagazine()) return true;
+		GameInventory sockets = host.GetInventory();
+		if (!sockets) return true;
+		EntityAI current = sockets.FindAttachment(slotId);
+		if (current == incoming) return true;
+		LFV_PartDefinition row = LFV_AssemblyConfig.GetPart(incoming.GetType());
+		if (!row) return true;
+
+
+
+		EntityAI owner = host;
+		Weapon_Base weapon = Weapon_Base.Cast(owner);
+		int depth = 1;
+		while (!weapon && depth <= MAX_DEPTH)
+		{
+			EntityAI above = owner.GetHierarchyParent();
+			if (!above || above.IsStoreLoad() || !above.GetInventory() || !above.GetInventory().HasAttachment(owner)) return true;
+			owner = above;
+			weapon = Weapon_Base.Cast(owner);
+			depth = depth + 1;
+		}
+		if (!weapon || weapon.IsStoreLoad()) return true;
+		LFV_WeaponProfile profile = LFV_AssemblyConfig.GetProfile(weapon.GetType());
+		if (!profile) return true;
+		int total = LFV_AssemblyConfig.NumSlots();
+		for (int i = 0; i < total; i++)
+		{
+			LFV_SlotDefinition def = LFV_AssemblyConfig.MountableSlot(i);
+			if (!def || LFV_AssemblyConfig.SlotIdByKey(def.key) != slotId) continue;
+			if (depth > MAX_DEPTH) return false;
+			LFV_CompatState state = new LFV_CompatState();
+
+			EntityAI exclude = current;
+			if (!exclude && incoming.GetHierarchyParent()) exclude = incoming;
+			FillCompatState(weapon, state, exclude);
+			if (LFV_Compat.CheckState(profile, row, def.key, state) != LFV_Reject.NONE) return false;
+			if (!incoming.GetInventory() || CountChildren(incoming) == 0) return true;
+			state.SetOccupant(def.key, incoming.GetType());
+			state.descendants = state.descendants + 1;
+			return CheckMountChildren(profile, incoming, state, depth) == LFV_Reject.NONE;
+		}
+
+		return true;
+	}
+
+
+
 	static bool DetachDependencyBlocked(Weapon_Base weapon, string slotKey)
 	{
 		if (slotKey == "stock_adapter" && weapon && weapon.GetType() == "TK_SA58")
@@ -701,7 +752,26 @@ class LFV_AssemblyService
 		if (def.parentKey != "" && def.parentKey != "receiver")
 		{
 			EntityAI parent = InSlot(host, def.parentKey);
-			if (SlotFits(parent, slotId)) return parent;
+			if (SlotFits(parent, slotId))
+			{
+
+
+				if (def.key == "foregrip" && candidate)
+				{
+					EntityAI section = parent.GetInventory().FindAttachment(LFV_AssemblyConfig.SlotIdByKey("hg_rail_top"));
+					if (section && section.GetType() == "TK_Cust_Custom_Guns_Short_Rail_Section_Mount" && SlotFits(section, slotId))
+					{
+						string gripRail = LFV_HandguardSlotExclusivity.GetRailReq(candidate);
+						if (gripRail == "fg_pic1913" && !LFV_HandguardSlotExclusivity.MatchesAnyTag(gripRail, LFV_HandguardSlotExclusivity.GetRailProv(parent)))
+						{
+							LFV_WeaponProfile gripProfile = LFV_AssemblyConfig.GetProfile(host.GetType());
+							if (gripProfile && gripProfile.slotKeys.Find("hg_rail_top") >= 0 && LFV_HandguardSlotExclusivity.MatchesAnyTag(gripRail, LFV_HandguardSlotExclusivity.GetRailProv(section)) && !LFV_HandguardSlotExclusivity.IsUnmappedSlot(section, slotId))
+								return section;
+						}
+					}
+				}
+				return parent;
+			}
 		}
 		array<string> alts = new array<string>();
 		LFV_AssemblyConfig.TagsOf(def.parentsAny, alts);

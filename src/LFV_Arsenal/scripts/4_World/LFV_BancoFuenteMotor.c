@@ -438,6 +438,42 @@ class LFV_BancoFuenteMotor extends LFV_BancoFuente
 
 	protected static ref map<string, ref array<string>> s_OfertaPorRanura;
 
+
+
+	protected static ref map<string, bool> s_OfertaDirecta;
+
+	protected bool TieneOfertaDirecta(LFV_WeaponProfile perfil, LFV_SlotDefinition definicion)
+	{
+		Weapon_Base armaDirecta = Arma();
+		if (!armaDirecta) return true;
+		string claveDirecta = armaDirecta.GetType() + "/" + definicion.key;
+		if (s_OfertaDirecta.Contains(claveDirecta)) return s_OfertaDirecta.Get(claveDirecta);
+
+		int idDirecto = LFV_AssemblyConfig.SlotIdByKey(definicion.key);
+		bool miraDirecta = definicion.key == "receiver_optic" && LFV_AssemblyService.SlotFits(armaDirecta, idDirecto);
+		bool disponible = false;
+		if (s_OfertaPorRanura.Contains(definicion.nativeName) && (!miraDirecta || !LFV_HandguardSlotExclusivity.IsUnmappedSlot(armaDirecta, idDirecto)))
+		{
+			array<string> candidatas = s_OfertaPorRanura.Get(definicion.nativeName);
+			for (int j = 0; j < candidatas.Count(); j++)
+			{
+				string tipo = candidatas.Get(j);
+				LFV_PartDefinition datos = LFV_AssemblyConfig.GetPart(tipo);
+				if (!datos || LFV_Compat.Check(perfil, datos, definicion.key) != LFV_Reject.NONE) continue;
+				if (miraDirecta)
+				{
+					string exige = LFV_AssemblyConfig.CfgText("CfgVehicles " + tipo + " lfvRailReq");
+					exige = exige.Trim();
+					if (exige != "" && !LFV_HandguardSlotExclusivity.MatchesAnyTag(exige, LFV_HandguardSlotExclusivity.GetRailProv(armaDirecta))) continue;
+				}
+				disponible = true;
+				break;
+			}
+		}
+		s_OfertaDirecta.Set(claveDirecta, disponible);
+		return disponible;
+	}
+
 	protected static bool LeerOfertaDeCatalogo()
 	{
 		if (s_OfertaPorRanura != null) return s_OfertaPorRanura.Count() > 0;
@@ -467,6 +503,7 @@ class LFV_BancoFuenteMotor extends LFV_BancoFuente
 			}
 		}
 
+		s_OfertaDirecta = new map<string, bool>();
 		s_OfertaPorRanura = oferta;
 		return oferta.Count() > 0;
 	}
@@ -518,6 +555,28 @@ class LFV_BancoFuenteMotor extends LFV_BancoFuente
 		if (definicion.key == "bipod" && perfil.directBipodRail != "" && !GetRanuraAnfitrion(ranura))
 			return Ocupante(ranura) != null;
 		if (!LeerOfertaDeCatalogo()) return true;
+
+
+		if (Ocupante(ranura)) return true;
+
+		string modelo = perfil.profileId;
+		string clave = definicion.key;
+
+		if ((clave == "receiver_optic" || clave == "muzzle") && modelo != "G36" && modelo != "SR2M" && modelo != "Uzi")
+			return TieneOfertaDirecta(perfil, definicion);
+
+
+
+		if (modelo == "AK50" && (clave == "handguard" || clave == "hg_rail_top" || clave == "hg_optic")) return false;
+		if (modelo == "SAKO" && (clave == "hg_rail_top" || clave == "hg_optic")) return false;
+		if (clave == "hg_rail_top" && (modelo == "AK104" || modelo == "M3S90" || modelo == "M3S90_Tube")) return false;
+		if (clave == "foregrip")
+		{
+			if (modelo == "MP9" || modelo == "STM9" || modelo == "QBZ191") return false;
+
+			if (modelo == "M4A1" || modelo == "ADAR215" || modelo == "AK545" || modelo == "Type20" || modelo == "SPEAR") return false;
+		}
+
 		if (s_OfertaPorRanura.Contains(definicion.nativeName))
 		{
 			array<string> tipos = s_OfertaPorRanura.Get(definicion.nativeName);
@@ -528,8 +587,7 @@ class LFV_BancoFuenteMotor extends LFV_BancoFuente
 			}
 		}
 
-
-		return Ocupante(ranura) != null;
+		return false;
 	}
 
 
@@ -730,7 +788,8 @@ class LFV_BancoFuenteMotor extends LFV_BancoFuente
 
 
 		EntityAI anfitrion = GetRanuraAnfitrion(ranura);
-		if (ranuraDef.key == "stock") anfitrion = LFV_AssemblyService.PhysicalParent(arma, ranuraDef, pieza);
+		if (ranuraDef.key == "stock" || (ranuraDef.key == "foregrip" && anfitrion))
+			anfitrion = LFV_AssemblyService.PhysicalParent(arma, ranuraDef, pieza);
 		if (anfitrion == null) return LFV_BancoRechazo.DEPENDENCY_MISSING;
 
 

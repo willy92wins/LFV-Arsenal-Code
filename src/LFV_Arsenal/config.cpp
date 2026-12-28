@@ -2550,6 +2550,7 @@ class CfgVehicles
 	#include "config_attachments\foregrip.hpp"
 	#include "config_attachments\grip.hpp"
 	#include "config_attachments\stock.hpp"
+	#include "config_attachments\stock_factory.hpp"
 };
 
 class CfgAmmo

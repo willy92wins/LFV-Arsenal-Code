@@ -415,6 +415,17 @@ class LFV_Compat
 	}
 
 
+	static string FactoryStockHost(string pieza)
+	{
+		if (pieza == "TK_KS23_TOZ_Metal_Grip_Bttstck") return "TK_KS23";
+		if (pieza == "TK_M700_Magpul_Pro_700_Complete_Bttstck") return "TK_M700";
+		if (pieza == "TK_MK17_FN_Scar_Complete_Bttstck") return "TK_MK17";
+		if (pieza == "TK_NL545_CGNL_CTR_FDE_Bttstck") return "TK_NL545";
+		if (pieza == "TK_SR3M_Tochmash_Val_Bttstck") return "TK_SR3M";
+		return "";
+	}
+
+
 	static string DirectSMGPart(string receptor, string slotKey)
 	{
 		if (receptor == "TK_MPX" && slotKey == "stock") return "TK_All_SIG_MPX_Mcx_Early_Type_Bttstck";
@@ -433,6 +444,8 @@ class LFV_Compat
 		ParentContext(w, slotKey, state, context);
 		if (w && (slotKey == "stock" || slotKey == "pistolgrip"))
 		{
+			string armaCulata = FactoryStockHost(part.className);
+			if (armaCulata != "" && armaCulata != "TK_" + w.profileId) return LFV_Reject.TAG_REQUIRED;
 			string smgPart = DirectSMGPart("TK_" + w.profileId, slotKey);
 			if (smgPart != "" && part.className != smgPart) return LFV_Reject.TAG_REQUIRED;
 		}

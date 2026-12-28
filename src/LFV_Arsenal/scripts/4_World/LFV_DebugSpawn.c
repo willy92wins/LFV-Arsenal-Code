@@ -725,7 +725,7 @@ class TK_KS23 extends Saiga
 		array<string> kit = new array<string>;
 		kit.Insert("TK_KS23_510mm_23x75_Barrel");
 		kit.Insert("TK_KS23_TOZ_KS23M_Hndgrd");
-		kit.Insert("TK_KS23_TOZ_Metal_Bttstck");
+		kit.Insert("TK_KS23_TOZ_Metal_Grip_Bttstck");
 		LFV_DebugSpawn.Poblar(this, kit, "TK_Mag_KS23_3Rnd");
 	}
 };
@@ -828,7 +828,7 @@ class TK_M700 extends Scout_Base
 	{
 		array<string> kit = new array<string>;
 		kit.Insert("TK_M700_Remington_Heavy_660mm_Barrel");
-		kit.Insert("TK_M700_Magpul_Pro_700_Chassis_Bttstck");
+		kit.Insert("TK_M700_Magpul_Pro_700_Complete_Bttstck");
 		LFV_DebugSpawn.Poblar(this, kit, "TK_Mag_M700_Magpul_PMAG_AC_5Rnd");
 	}
 };
@@ -886,7 +886,7 @@ class TK_MK17 extends FAL_Base
 	override void OnDebugSpawn()
 	{
 		array<string> kit = new array<string>;
-		kit.Insert("TK_Mk16_FN_Scar_Folding_Stock_Bttstck");
+		kit.Insert("TK_MK17_FN_Scar_Complete_Bttstck");
 		kit.Insert("TK_EOTech_EXPS3_Optic");
 		LFV_DebugSpawn.Poblar(this, kit, "TK_Mag_MK17_FN_20Rnd");
 	}
@@ -1080,7 +1080,7 @@ class TK_NL545 extends AK74
 		array<string> kit = new array<string>;
 		kit.Insert("TK_NL545_CGNL_420mm_545x39_Barrel");
 		kit.Insert("TK_416_Cgnl_Nl545_105_Inch_Hndgrd");
-		kit.Insert("TK_AR15_Cgnl_Stock_Tube_Bttstck");
+		kit.Insert("TK_NL545_CGNL_CTR_FDE_Bttstck");
 		kit.Insert("TK_AR15_Colt_A2_Nl545_Grip");
 		kit.Insert("TK_AK74_Izhmash_545x39_Muzzle");
 		kit.Insert("TK_EOTech_EXPS3_Optic");
@@ -1360,7 +1360,7 @@ class TK_SR3M extends Vikhr
 	{
 		array<string> kit = new array<string>;
 		kit.Insert("TK_SR3M_Tochmash_Hndgrd");
-		kit.Insert("TK_VSS_Tochmash_Wood_Bttstck");
+		kit.Insert("TK_SR3M_Tochmash_Val_Bttstck");
 		kit.Insert("TK_VAL_Tochmash_Grip");
 		kit.Insert("TK_SR3M_EKB_OKP7_Dovetail_Optic");
 		LFV_DebugSpawn.Poblar(this, kit, "TK_Mag_VSS_VSS_Val_30Rnd");

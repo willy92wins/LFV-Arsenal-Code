@@ -518,7 +518,7 @@
 			<item name="TK_KS23_TOZ_KS23M_Hndgrd" chance="1.00" />
 		</attachments>
 		<attachments chance="1.00">
-			<item name="TK_KS23_TOZ_Metal_Bttstck" chance="1.00" />
+			<item name="TK_KS23_TOZ_Metal_Grip_Bttstck" chance="1.00" />
 		</attachments>
 		<attachments chance="1.00">
 			<item name="TK_Mag_KS23_3Rnd" chance="1.00" />
@@ -707,7 +707,7 @@
 			<item name="TK_M700_Remington_Heavy_660mm_Barrel" chance="1.00" />
 		</attachments>
 		<attachments chance="1.00">
-			<item name="TK_M700_Magpul_Pro_700_Chassis_Bttstck" chance="1.00" />
+			<item name="TK_M700_Magpul_Pro_700_Complete_Bttstck" chance="1.00" />
 		</attachments>
 		<attachments chance="1.00">
 			<item name="TK_Mag_M700_Magpul_PMAG_AC_5Rnd" chance="1.00" />
@@ -785,7 +785,7 @@
 	</type>
 	<type name="TK_MK17">
 		<attachments chance="1.00">
-			<item name="TK_Mk16_FN_Scar_Folding_Stock_Bttstck" chance="1.00" />
+			<item name="TK_MK17_FN_Scar_Complete_Bttstck" chance="1.00" />
 		</attachments>
 		<attachments chance="1.00">
 			<item name="TK_EOTech_EXPS3_Optic" chance="1.00" />
@@ -1033,7 +1033,7 @@
 			<item name="TK_416_Cgnl_Nl545_105_Inch_Hndgrd" chance="1.00" />
 		</attachments>
 		<attachments chance="1.00">
-			<item name="TK_AR15_Cgnl_Stock_Tube_Bttstck" chance="1.00" />
+			<item name="TK_NL545_CGNL_CTR_FDE_Bttstck" chance="1.00" />
 		</attachments>
 		<attachments chance="1.00">
 			<item name="TK_AR15_Colt_A2_Nl545_Grip" chance="1.00" />
@@ -1413,7 +1413,7 @@
 			<item name="TK_SR3M_Tochmash_Hndgrd" chance="1.00" />
 		</attachments>
 		<attachments chance="1.00">
-			<item name="TK_VSS_Tochmash_Wood_Bttstck" chance="1.00" />
+			<item name="TK_SR3M_Tochmash_Val_Bttstck" chance="1.00" />
 		</attachments>
 		<attachments chance="1.00">
 			<item name="TK_VAL_Tochmash_Grip" chance="1.00" />

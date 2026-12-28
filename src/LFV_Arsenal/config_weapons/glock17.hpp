@@ -39,13 +39,9 @@ class TK_Glock17: Glock19
 	model = "LFV_Arsenal\data\glock17\models\glock17.p3d";
 	scope=2;
 
-
-
-
-
-
 	hiddenSelections[]={"camo"};
-	hiddenSelectionsTextures[]={"LFV_Arsenal\data\glock17\textures\glock17_weapon_glock_glock_17_gen3_9x19_co.paa"};
+	hiddenSelectionsTextures[]={};
+	hiddenSelectionsMaterials[]={};
 	displayName="$STR_TK_GLOCK17";
 	descriptionShort="$STR_TK_GLOCK17_DESC";
 	weight=590;
