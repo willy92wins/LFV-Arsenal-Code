@@ -211,18 +211,21 @@ class LFV_Compat
 
 	static bool FitsOKP7(string rootType, string sightType, bool receiverSlot)
 	{
-		if (sightType != "TK_Dovetail_EKB_OKP7_Dovetail_Optic" && sightType != "TK_AK10x_EKB_OKP7_Dovetail_Optic" && sightType != "TK_SVD_EKB_OKP7_Dovetail_Optic"
-			&& sightType != "TK_SR3M_EKB_OKP7_Dovetail_Optic"
-			&& sightType != "TK_Saiga12K_EKB_OKP7_Dovetail_Optic"
-			&& sightType != "TK_VEPR101_EKB_OKP7_Dovetail_Optic"
-			&& sightType != "TK_VSS_EKB_OKP7_Dovetail_Optic"
-			&& sightType != "TK_Val_EKB_OKP7_Dovetail_Optic"
-			&& sightType != "TK_AKMS_EKB_OKP7_Dovetail_Optic"
-			&& sightType != "TK_AKM_EKB_OKP7_Dovetail_Optic"
-			&& sightType != "TK_AKS74_EKB_OKP7_Dovetail_Optic"
-			&& sightType != "TK_AVT40_EKB_OKP7_Dovetail_Optic"
-			&& sightType != "TK_SKS_EKB_OKP7_Dovetail_Optic"
-			&& sightType != "TK_VEPR136_EKB_OKP7_Dovetail_Optic") return true;
+		bool otherSight = sightType != "TK_Dovetail_EKB_OKP7_Dovetail_Optic";
+		if (sightType == "TK_AK10x_EKB_OKP7_Dovetail_Optic") otherSight = false;
+		if (sightType == "TK_SVD_EKB_OKP7_Dovetail_Optic") otherSight = false;
+		if (sightType == "TK_SR3M_EKB_OKP7_Dovetail_Optic") otherSight = false;
+		if (sightType == "TK_Saiga12K_EKB_OKP7_Dovetail_Optic") otherSight = false;
+		if (sightType == "TK_VEPR101_EKB_OKP7_Dovetail_Optic") otherSight = false;
+		if (sightType == "TK_VSS_EKB_OKP7_Dovetail_Optic") otherSight = false;
+		if (sightType == "TK_Val_EKB_OKP7_Dovetail_Optic") otherSight = false;
+		if (sightType == "TK_AKMS_EKB_OKP7_Dovetail_Optic") otherSight = false;
+		if (sightType == "TK_AKM_EKB_OKP7_Dovetail_Optic") otherSight = false;
+		if (sightType == "TK_AKS74_EKB_OKP7_Dovetail_Optic") otherSight = false;
+		if (sightType == "TK_AVT40_EKB_OKP7_Dovetail_Optic") otherSight = false;
+		if (sightType == "TK_SKS_EKB_OKP7_Dovetail_Optic") otherSight = false;
+		if (sightType == "TK_VEPR136_EKB_OKP7_Dovetail_Optic") otherSight = false;
+		if (otherSight) return true;
 		string expectedSight = "";
 		if (rootType == "TK_AK101" || rootType == "TK_AK102" || rootType == "TK_AK103" || rootType == "TK_AK104")
 			expectedSight = "TK_AK10x_EKB_OKP7_Dovetail_Optic";
