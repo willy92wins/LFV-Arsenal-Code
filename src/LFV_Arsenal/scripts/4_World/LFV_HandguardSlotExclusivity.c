@@ -998,6 +998,78 @@ class LFV_HandguardSlotExclusivity
 		}
 		if (carrilleraG28 && (carrilleraG28.GetType() != "TK_417_HK_417_Adjustable_Buttstock_Cheek_Bttstck" || !carrilleraG28.GetInventory() || carrilleraG28.GetInventory().AttachmentCount() != 0)) missingSeat = true;
 
+
+		if (g_Game && slotId == s_SlotReceiverOptic && InventorySlots.IsSlotIdValid(slotId))
+		{
+			string baseLateral = host.GetType();
+			string modeloLateral = attachment.GetType();
+			bool baseAK = baseLateral == "TK_AKM" || baseLateral == "TK_AK101" || baseLateral == "TK_AK102" || baseLateral == "TK_AK103" || baseLateral == "TK_AK104";
+			if (baseAK && modeloLateral == "TK_TOZ_106_Noname_Dovetail_Mount_Mount") missingSeat = true;
+			if (baseLateral == "TK_AKM" && modeloLateral == "TK_Dovetail_Sag_SVD_Low_Sidemount_Mount") missingSeat = true;
+			if (baseLateral == "TK_SR3M" && modeloLateral == "TK_Dovetail_NPZ_PK_1_Optic") missingSeat = true;
+			if (modeloLateral == "TK_Dovetail_KOMZ_Rusak_Optic")
+			{
+				if (baseAK || baseLateral == "TK_AKMS" || baseLateral == "TK_AKS74" || baseLateral == "TK_VEPR101") missingSeat = true;
+				if (baseLateral == "TK_SR3M" || baseLateral == "TK_SVD" || baseLateral == "TK_Saiga12K") missingSeat = true;
+			}
+		}
+		if (g_Game && host.GetType() == "TK_TOZ106" && InventorySlots.IsSlotIdValid(slotId) && slotId == LFV_AssemblyConfig.SlotIdByKey("pistolgrip"))
+		{
+			if (attachment.GetType() == "TK_870_Fab_Defense_Agr_870_Grip_Grip" || attachment.GetType() == "TK_M3_Benelli_Telescopic_Stock_Handle_Grip") missingSeat = true;
+		}
+		if (g_Game && slotId == s_SlotStock && host.GetType() == "TK_SPEAR" && attachment.GetType() == "TK_AR15_Ace_Socom_Gen4_Bttstck") missingSeat = true;
+
+
+		if (g_Game && InventorySlots.IsSlotIdValid(slotId) && (slotId == s_SlotStockPad || slotId == s_SlotStock || slotId == s_SlotStockAdapter))
+		{
+			EntityAI basePad = host;
+			EntityAI culataPad = attachment;
+			EntityAI piezaPad = null;
+			if (slotId == s_SlotStockPad)
+			{
+				piezaPad = attachment;
+				culataPad = host;
+				basePad = host.GetHierarchyParent();
+				if (basePad && (!basePad.GetInventory() || basePad.GetInventory().FindAttachment(s_SlotStock) != host)) basePad = null;
+			}
+			else
+			{
+				if (slotId == s_SlotStockAdapter)
+				{
+					culataPad = null;
+					if (attachment.GetInventory() && attachment.GetInventory().HasAttachmentSlot(s_SlotStock)) culataPad = attachment.GetInventory().FindAttachment(s_SlotStock);
+				}
+				if (culataPad && culataPad.GetInventory() && culataPad.GetInventory().HasAttachmentSlot(s_SlotStockPad)) piezaPad = culataPad.GetInventory().FindAttachment(s_SlotStockPad);
+			}
+			if (piezaPad && basePad && !basePad.IsStoreLoad() && !culataPad.IsStoreLoad() && !piezaPad.IsStoreLoad())
+			{
+				if (!Weapon_Base.Cast(basePad))
+				{
+					EntityAI raizPad = basePad.GetHierarchyParent();
+					if (raizPad && raizPad.GetInventory() && raizPad.GetInventory().FindAttachment(s_SlotStockAdapter) == basePad) basePad = raizPad;
+					else basePad = null;
+				}
+				if (basePad && !basePad.IsStoreLoad())
+				{
+					string armaPad = basePad.GetType();
+					string nombrePad = piezaPad.GetType();
+					if (nombrePad == "TK_G36_HK_Idz_Concave_Buttpad_Bttstck" || nombrePad == "TK_G36_HK_Idz_Convex_Buttpad_Bttstck")
+					{
+						if (armaPad == "TK_9A91" || armaPad == "TK_AK545" || armaPad == "TK_AK74" || armaPad == "TK_AVT40") missingSeat = true;
+						if (armaPad == "TK_AXMC" || armaPad == "TK_M16A1" || armaPad == "TK_M16A2" || armaPad == "TK_M590") missingSeat = true;
+						if (armaPad == "TK_M700" || armaPad == "TK_M870" || armaPad == "TK_MCX300" || armaPad == "TK_MK17") missingSeat = true;
+						if (armaPad == "TK_MK18" || armaPad == "TK_MP5" || armaPad == "TK_MP9" || armaPad == "TK_MXLR") missingSeat = true;
+						if (armaPad == "TK_Mosin" || armaPad == "TK_PKM" || armaPad == "TK_PPSH41" || armaPad == "TK_QBZ191") missingSeat = true;
+						if (armaPad == "TK_RPD" || armaPad == "TK_SA58" || armaPad == "TK_SPEAR" || armaPad == "TK_SR3M") missingSeat = true;
+						if (armaPad == "TK_SVD" || armaPad == "TK_SVDK" || armaPad == "TK_T5000" || armaPad == "TK_UMP") missingSeat = true;
+						if (armaPad == "TK_VPO215" || armaPad == "TK_VSK94" || armaPad == "TK_Vector") missingSeat = true;
+					}
+					if (nombrePad == "TK_Mk16_FN_Scar_Stock_Butt_Pad_Bttstck" && (armaPad == "TK_AXMC" || armaPad == "TK_MK17" || armaPad == "TK_SR3M")) missingSeat = true;
+					if (armaPad == "TK_MK17" && (nombrePad == "TK_Mosin_Aim_Sports_Buttpad_Extended_Bttstck" || nombrePad == "TK_Ace_Double_Star_Ace_Recoil_Pad_05_Bttstck")) missingSeat = true;
+				}
+			}
+		}
+
 		EntityAI padSocom = null;
 		if (host.GetType() == "TK_M1A" && g_Game && InventorySlots.IsSlotIdValid(s_SlotStock) && slotId == s_SlotStock && attachment.GetType() == "TK_M1a_Springfield_Armory_Socom_16_Bttstck")
 		{
