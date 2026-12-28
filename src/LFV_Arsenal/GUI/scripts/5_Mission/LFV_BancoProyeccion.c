@@ -4,6 +4,9 @@ class LFV_BancoProyeccion : Managed
 {
     protected ItemPreviewWidget m_Vista;
     protected EntityAI m_Raiz;
+
+    protected EntityAI m_FueraDeCaja;
+    protected bool m_PlanoCentral;
     protected ref array<EntityAI> m_Piezas = new array<EntityAI>();
     protected ref array<int> m_Padres = new array<int>();
     protected ref array<int> m_Hijos = new array<int>();
@@ -162,6 +165,7 @@ class LFV_BancoProyeccion : Managed
             m_CajaMin = m_Cuerpo;
             m_CajaMax = m_Cuerpo;
         }
+        if (i > 0 && pieza == m_FueraDeCaja) return true;
         for (k = 0; k < 8; k++) AmpliarCaja(Raiz(i, Esquina(k, a, b)));
         return true;
     }
@@ -271,6 +275,14 @@ class LFV_BancoProyeccion : Managed
 
 
         ortogonal = (2.0 * m_Focal / 0.92) * Math.Max(radioX / m_Ancho, radioY / m_Alto);
+
+
+        if (m_PlanoCentral)
+        {
+            if (!(ortogonal > radioZ + 0.0001)) return Fallo("profundidad_invalida");
+            m_Distancia = ortogonal;
+            return true;
+        }
         inferior = Math.Max(radioZ, ortogonal - radioZ);
         superior = ortogonal + radioZ + 0.0001;
         if (!Cabe(superior)) return Fallo("sin_encuadre");

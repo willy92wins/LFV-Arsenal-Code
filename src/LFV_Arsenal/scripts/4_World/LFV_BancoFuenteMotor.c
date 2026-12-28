@@ -69,6 +69,7 @@ class LFV_BancoFuenteMotor extends LFV_BancoFuente
 	protected string m_ClavePendiente;
 	protected int m_UltimoIntento;
 	protected int m_IntentosFoto;
+	protected bool m_ArmaAusente;
 #endif
 
 
@@ -152,20 +153,33 @@ class LFV_BancoFuenteMotor extends LFV_BancoFuente
 
 	protected void ActualizarRed(Weapon_Base arma)
 	{
-		if (!GetGame() || !arma || !m_Jugador)
+
+
+		if (!GetGame() || !arma || !m_Jugador || !m_Jugador.GetInventory() || !m_Jugador.GetInventory().HasEntityInInventory(arma))
 		{
-			m_EstadoSync = LFV_BancoRechazo.DATA_INVALID;
+			m_EstadoSync = LFV_BancoRechazo.INVENTORY_DENIED;
+			if (!GetGame() || !arma || !m_Jugador) m_EstadoSync = LFV_BancoRechazo.DATA_INVALID;
 			if (m_Resultado == LFV_BancoRechazo.RED_PENDING) m_Resultado = m_EstadoSync;
+			m_ArmaAusente = true;
 			m_Pedido = null;
+			m_Foto = null;
+			m_PiezaPendiente = null;
+			m_ClavePendiente = "";
 			return;
 		}
 		int ahora = GetGame().GetTime();
+		if (m_ArmaAusente)
+		{
+			m_ArmaAusente = false;
+			m_IntentosFoto = 0;
+			RecuperarFoto(LFV_BancoRechazo.RED_DESYNC);
+		}
 		bool ocupado = LFV_NetSync.HasPendingCommand();
 		if (!m_Pedido)
 		{
 			if (m_EstadoSync == LFV_BancoRechazo.OK)
 			{
-				if (!m_Foto || LFV_NetSync.IsDesynced() || LFV_NetSync.GetRevision(arma) != m_Foto.revision)
+				if (!m_Foto || LFV_NetSync.IsDesynced() || LFV_NetSync.GetRevision(arma) != m_Foto.revision || !LFV_NetSync.MatchesInventory(arma, m_Foto))
 					RecuperarFoto(LFV_BancoRechazo.RED_DESYNC);
 			}
 			if (m_EstadoSync == LFV_BancoRechazo.RED_PENDING && !ocupado && ahora - m_UltimoIntento >= LFV_NetProto.MIN_COMMAND_INTERVAL_MS)
@@ -202,6 +216,12 @@ class LFV_BancoFuenteMotor extends LFV_BancoFuente
 	protected bool PedirOperacion(Weapon_Base arma, EntityAI pieza, string clave, bool retirar)
 	{
 		if (m_Pedido || m_EstadoSync != LFV_BancoRechazo.OK || !m_Foto) return false;
+		if (!arma || !m_Jugador || !m_Jugador.GetInventory() || !m_Jugador.GetInventory().HasEntityInInventory(arma))
+		{
+			ActualizarRed(arma);
+			m_Resultado = m_EstadoSync;
+			return false;
+		}
 		if (!LFV_NetSync.MatchesInventory(arma, m_Foto) || LFV_NetSync.GetRevision(arma) != m_Foto.revision)
 		{
 			m_Resultado = LFV_BancoRechazo.RED_DESYNC;
@@ -476,10 +496,13 @@ class LFV_BancoFuenteMotor extends LFV_BancoFuente
 			if (definicion.key == "hg_optic")
 			{
 				EntityAI asaG36 = GetRanuraAnfitrion(ranura);
-				if (!asaG36 || asaG36.GetType() != "TK_G36_HK_Extendable_Folding_Sight_Mount" || LFV_AssemblyService.InSlot(Arma(), "receiver_optic") != asaG36)
+				if (!asaG36 || (asaG36.GetType() != "TK_G36_HK_Extendable_Folding_Sight_Mount" && asaG36.GetType() != LFV_Compat.HKV_CARRY) || LFV_AssemblyService.InSlot(Arma(), "receiver_optic") != asaG36)
 					return Ocupante(ranura) != null;
 			}
 		}
+
+		if (definicion.key == "hg_optic" && perfil.profileId == "Uzi" && !GetRanuraAnfitrion(ranura))
+			return Ocupante(ranura) != null;
 		if (definicion.key == "hg_optic" && perfil.profileId == "SR2M")
 		{
 			EntityAI apoyoB17 = GetRanuraAnfitrion(ranura);
@@ -714,14 +737,9 @@ class LFV_BancoFuenteMotor extends LFV_BancoFuente
 
 		string motivo = "";
 		string detalle = "";
-		int rechazo = LFV_AssemblyService.CheckMount(arma, pieza, ranuraDef.key, motivo, detalle);
 
 
-		if (rechazo == LFV_Reject.SLOT_OCCUPIED && (ranuraDef.key == "stock" || ranuraDef.key == "stock_adapter") && arma.GetType() == "TK_G28")
-		{
-			int asientoG28 = LFV_AssemblyConfig.SlotIdByKey(ranuraDef.key);
-			if (!LFV_HandguardSlotExclusivity.IsRailCompatible(anfitrion, pieza, asientoG28)) return CodigoRechazo(LFV_Reject.INTERFACE_MISMATCH);
-		}
+		int rechazo = LFV_AssemblyService.CheckMount(arma, pieza, ranuraDef.key, motivo, detalle, true);
 		if (rechazo != LFV_Reject.NONE) return CodigoRechazo(rechazo);
 
 

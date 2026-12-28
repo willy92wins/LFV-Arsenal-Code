@@ -181,7 +181,7 @@ class LFV_AssemblyService
 		return host.GetInventory().AttachmentCount();
 	}
 
-	static int CountDescendants(EntityAI host, int level)
+	static int CountDescendants(EntityAI host, int level, EntityAI exclude = null)
 	{
 		if (host == null) return 0;
 		if (level > MAX_DEPTH) return 0;
@@ -191,8 +191,8 @@ class LFV_AssemblyService
 		for (int i = 0; i < count; i++)
 		{
 			EntityAI child = inv.GetAttachmentFromIndex(i);
-			if (child == null) continue;
-			total = total + 1 + CountDescendants(child, level + 1);
+			if (child == null || child == exclude) continue;
+			total = total + 1 + CountDescendants(child, level + 1, exclude);
 		}
 		return total;
 	}
@@ -308,7 +308,7 @@ class LFV_AssemblyService
 
 
 
-	static int CheckMount(EntityAI host, EntityAI part, string slotKey, out string reason, out string detail)
+	static int CheckMount(EntityAI host, EntityAI part, string slotKey, out string reason, out string detail, bool compareOccupied = false)
 	{
 		reason = "";
 		detail = "";
@@ -383,7 +383,11 @@ class LFV_AssemblyService
 
 
 		LFV_CompatState state = new LFV_CompatState();
-		FillCompatState(weapon, state);
+
+
+		EntityAI replaced = null;
+		if (compareOccupied) replaced = InSlot(weapon, slotKey);
+		FillCompatState(weapon, state, replaced);
 		int reject = LFV_Compat.CheckState(profile, partDef, slotKey, state);
 		if (reject != LFV_Reject.NONE)
 		{
@@ -408,7 +412,7 @@ class LFV_AssemblyService
 		{
 			int sidHost = LFV_AssemblyConfig.SlotIdByKey(slotKey);
 			EntityAI attachHost = PhysicalParent(weapon, slot, part);
-			if (!SlotFits(attachHost, sidHost))
+			if (!SlotFits(attachHost, sidHost) || (replaced && LFV_NetSync.IsAncestorOf(replaced, attachHost)))
 			{
 				reason = "sin anfitrion fisico para " + slot.nativeName;
 				return LFV_Reject.DEPENDENCY_MISSING;
@@ -447,6 +451,11 @@ class LFV_AssemblyService
 			}
 		}
 
+		if (replaced)
+		{
+			reason = LFV_Reject.Text(LFV_Reject.SLOT_OCCUPIED) + " en " + slotKey;
+			return LFV_Reject.SLOT_OCCUPIED;
+		}
 		return LFV_Reject.NONE;
 	}
 
@@ -523,7 +532,7 @@ class LFV_AssemblyService
 
 
 
-	static void FillCompatState(Weapon_Base weapon, LFV_CompatState state)
+	static void FillCompatState(Weapon_Base weapon, LFV_CompatState state, EntityAI exclude = null)
 	{
 		if (weapon == null || state == null) return;
 		int slots = LFV_AssemblyConfig.NumSlots();
@@ -533,9 +542,10 @@ class LFV_AssemblyService
 			if (def == null) continue;
 			EntityAI piece = InSlot(weapon, def.key);
 			if (piece == null) continue;
+			if (exclude && LFV_NetSync.IsAncestorOf(exclude, piece)) continue;
 			state.SetOccupant(def.key, piece.GetType());
 		}
-		state.descendants = CountDescendants(weapon, 0);
+		state.descendants = CountDescendants(weapon, 0, exclude);
 	}
 
 
@@ -643,6 +653,22 @@ class LFV_AssemblyService
 	{
 		if (def == null) return host;
 		int slotId = LFV_AssemblyConfig.SlotIdByKey(def.key);
+		if (host && host.GetType() == "TK_G36" && def.key == "hg_optic")
+		{
+			if (!host.GetInventory()) return null;
+			EntityAI handle = host.GetInventory().FindAttachment(LFV_AssemblyConfig.SlotIdByKey("receiver_optic"));
+			if (handle && handle.GetType() == LFV_Compat.HKV_CARRY && SlotFits(handle, slotId)) return handle;
+			if (candidate && candidate.GetType() == LFV_Compat.HKV_RED) return null;
+		}
+
+		if (host && host.GetType() == "TK_Uzi" && def.key == "hg_optic")
+		{
+			if (!host.GetInventory()) return null;
+			EntityAI topUzi = host.GetInventory().FindAttachment(LFV_AssemblyConfig.SlotIdByKey("receiver_optic"));
+			if (!topUzi || topUzi.GetType() != LFV_Compat.UZI_TOP || !SlotFits(topUzi, slotId)) return null;
+			if (LFV_HandguardSlotExclusivity.IsUnmappedSlot(topUzi, slotId)) return null;
+			return topUzi;
+		}
 
 		if (host && host.GetType() == "TK_SR2M" && (def.key == "light_ring" || def.key == "tactical"))
 		{

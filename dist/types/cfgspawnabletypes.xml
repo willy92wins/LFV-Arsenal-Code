@@ -67,7 +67,7 @@
 			<item name="TK_AK_Izhmash_AK101_556x45_Muzzle" chance="1.00" />
 		</attachments>
 		<attachments chance="1.00">
-			<item name="TK_Dovetail_EKB_OKP7_Dovetail_Optic" chance="1.00" />
+			<item name="TK_AK10x_EKB_OKP7_Dovetail_Optic" chance="1.00" />
 		</attachments>
 		<attachments chance="1.00">
 			<item name="TK_Mag_AK_6L29_30Rnd" chance="1.00" />
@@ -87,7 +87,7 @@
 			<item name="TK_AK102_Izhmash_556x45_Muzzle" chance="1.00" />
 		</attachments>
 		<attachments chance="1.00">
-			<item name="TK_Dovetail_EKB_OKP7_Dovetail_Optic" chance="1.00" />
+			<item name="TK_AK10x_EKB_OKP7_Dovetail_Optic" chance="1.00" />
 		</attachments>
 		<attachments chance="1.00">
 			<item name="TK_Mag_AK_6L29_30Rnd" chance="1.00" />
@@ -107,7 +107,7 @@
 			<item name="TK_AK103_Izhmash_762x39_Muzzle" chance="1.00" />
 		</attachments>
 		<attachments chance="1.00">
-			<item name="TK_Dovetail_EKB_OKP7_Dovetail_Optic" chance="1.00" />
+			<item name="TK_AK10x_EKB_OKP7_Dovetail_Optic" chance="1.00" />
 		</attachments>
 		<attachments chance="1.00">
 			<item name="TK_Mag_AK_6l10_30Rnd" chance="1.00" />
@@ -124,7 +124,7 @@
 			<item name="TK_AK_Izhmash_AKM_762x39_Muzzle" chance="1.00" />
 		</attachments>
 		<attachments chance="1.00">
-			<item name="TK_Dovetail_EKB_OKP7_Dovetail_Optic" chance="1.00" />
+			<item name="TK_AK10x_EKB_OKP7_Dovetail_Optic" chance="1.00" />
 		</attachments>
 		<attachments chance="1.00">
 			<item name="TK_AK_Izhmash_AK74M_Plastic_Ak104_Hndgrd" chance="1.00" />
@@ -1419,7 +1419,7 @@
 			<item name="TK_VAL_Tochmash_Grip" chance="1.00" />
 		</attachments>
 		<attachments chance="1.00">
-			<item name="TK_Dovetail_EKB_OKP7_Dovetail_Optic" chance="1.00" />
+			<item name="TK_SR3M_EKB_OKP7_Dovetail_Optic" chance="1.00" />
 		</attachments>
 		<attachments chance="1.00">
 			<item name="TK_Mag_VSS_VSS_Val_30Rnd" chance="1.00" />
@@ -1481,7 +1481,7 @@
 			<item name="TK_SVDS_Izhmash_Svd_Grip" chance="1.00" />
 		</attachments>
 		<attachments chance="1.00">
-			<item name="TK_Dovetail_EKB_OKP7_Dovetail_Optic" chance="1.00" />
+			<item name="TK_SVD_EKB_OKP7_Dovetail_Optic" chance="1.00" />
 		</attachments>
 		<attachments chance="1.00">
 			<item name="TK_Mag_SVD_10Rnd" chance="1.00" />
@@ -1515,7 +1515,7 @@
 			<item name="TK_Saiga12_12g_Muzzle" chance="1.00" />
 		</attachments>
 		<attachments chance="1.00">
-			<item name="TK_Dovetail_EKB_OKP7_Dovetail_Optic" chance="1.00" />
+			<item name="TK_Saiga12K_EKB_OKP7_Dovetail_Optic" chance="1.00" />
 		</attachments>
 		<attachments chance="1.00">
 			<item name="TK_Mag_Saiga12_Sb5_5Rnd" chance="1.00" />
@@ -1638,7 +1638,11 @@
 			<item name="TK_Uzi_Iwi_3_Lug_Barrel_Thread_Protector_9x19_Muzzle" chance="1.00" />
 		</attachments>
 		<attachments chance="1.00">
-			<item name="TK_EOTech_EXPS3_Optic" chance="1.00" />
+			<item name="TK_Uzi_Stormwerkz_Top_Cover_Rail_Mount" chance="1.00">
+				<attachments chance="1.00">
+					<item name="TK_EOTech_EXPS3_Optic" chance="1.00" />
+				</attachments>
+			</item>
 		</attachments>
 		<attachments chance="1.00">
 			<item name="TK_Mag_Uzi_32Rnd" chance="1.00" />
@@ -1657,7 +1661,7 @@
 	</type>
 	<type name="TK_VEPR101">
 		<attachments chance="1.00">
-			<item name="TK_Dovetail_EKB_OKP7_Dovetail_Optic" chance="1.00" />
+			<item name="TK_VEPR101_EKB_OKP7_Dovetail_Optic" chance="1.00" />
 		</attachments>
 		<attachments chance="1.00">
 			<item name="TK_Mag_VeprHunter_VPO101_5Rnd" chance="1.00" />
@@ -1719,7 +1723,7 @@
 			<item name="TK_VSS_Tochmash_Silencer_Suppressor" chance="1.00" />
 		</attachments>
 		<attachments chance="1.00">
-			<item name="TK_Dovetail_EKB_OKP7_Dovetail_Optic" chance="1.00" />
+			<item name="TK_VSS_EKB_OKP7_Dovetail_Optic" chance="1.00" />
 		</attachments>
 		<attachments chance="1.00">
 			<item name="TK_Mag_VSS_6L24_10Rnd" chance="1.00" />
@@ -1730,7 +1734,7 @@
 			<item name="TK_VAL_Tochmash_Silencer_Suppressor" chance="1.00" />
 		</attachments>
 		<attachments chance="1.00">
-			<item name="TK_Dovetail_EKB_OKP7_Dovetail_Optic" chance="1.00" />
+			<item name="TK_Val_EKB_OKP7_Dovetail_Optic" chance="1.00" />
 		</attachments>
 		<attachments chance="1.00">
 			<item name="TK_Mag_VSS_VSS_Val_30Rnd" chance="1.00" />
@@ -1741,7 +1745,7 @@
 			<item name="TK_ValMod4_NB_Silencer_Suppressor" chance="1.00" />
 		</attachments>
 		<attachments chance="1.00">
-			<item name="TK_Dovetail_EKB_OKP7_Dovetail_Optic" chance="1.00" />
+			<item name="TK_Val_EKB_OKP7_Dovetail_Optic" chance="1.00" />
 		</attachments>
 		<attachments chance="1.00">
 			<item name="TK_Mag_VSS_VSS_Val_30Rnd" chance="1.00" />

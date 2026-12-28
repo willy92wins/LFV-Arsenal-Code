@@ -84,9 +84,9 @@
 			opticsFlare = 1;
 			opticsPPEffects[] = {"OpticsCHAbera3", "OpticsBlur1"};
 			opticsZoomMin = 0.523600;
-			opticsZoomMax = 0.098150;
+			opticsZoomMax = 0.133775;
 			opticsZoomInit = 0.523600;
-			discretefov[] = {0.523600, 0.098150};
+			discretefov[] = {0.523600, 0.133775};
 			discreteInitIndex = 0;
 			distanceZoomMin = 100;
 			distanceZoomMax = 600;

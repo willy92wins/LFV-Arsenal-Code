@@ -8,6 +8,14 @@ class LFV_BancoMarcoMedido : LFV_BancoProyeccion
     }
 
     protected bool m_OrigenComunMedido;
+    protected array<int> m_VisorDeFicha;
+
+    override protected bool DimensionesAprobadas()
+    {
+        if (!m_VisorDeFicha || m_VisorDeFicha.Count() == 0) return super.DimensionesAprobadas();
+        if (m_PantallaX != 1920 || m_PantallaY != 1080 || m_VisorDeFicha.Count() != 4) return false;
+        return Cerca(m_Izquierda, m_VisorDeFicha.Get(0), 0.01) && Cerca(m_Superior, m_VisorDeFicha.Get(1), 0.01) && Cerca(m_Ancho, m_VisorDeFicha.Get(2), 0.01) && Cerca(m_Alto, m_VisorDeFicha.Get(3), 0.01);
+    }
 
 
 
@@ -35,7 +43,7 @@ class LFV_BancoMarcoMedido : LFV_BancoProyeccion
         return true;
     }
 
-    bool PrepararFicha(ItemPreviewWidget vista, vector pedido, bool reposo, int ancho, int alto, array<float> datos, bool comun)
+    bool PrepararFicha(ItemPreviewWidget vista, vector pedido, bool reposo, int ancho, int alto, array<float> datos, bool comun, array<int> visor, EntityAI cargador, bool plano)
     {
         bool ok;
         m_OrigenComunMedido = comun && Identidad(datos);
@@ -44,7 +52,13 @@ class LFV_BancoMarcoMedido : LFV_BancoProyeccion
             super.Limpiar();
             return Fallo("identidad_invalida");
         }
+        m_VisorDeFicha = visor;
+        m_PlanoCentral = plano;
+        m_FueraDeCaja = cargador;
         ok = super.Preparar(vista, pedido, reposo, true, ancho, alto);
+        m_FueraDeCaja = null;
+        m_PlanoCentral = false;
+        m_VisorDeFicha = null;
         m_OrigenComunMedido = false;
         return ok;
     }
@@ -77,6 +91,7 @@ class LFV_BancoGuias : Managed
 {
     protected ref LFV_BancoMarcoMedido m_Camara = new LFV_BancoMarcoMedido();
     protected ref array<string> m_Keys = new array<string>();
+    protected ref array<int> m_Visor = new array<int>();
     protected ref array<string> m_Tipos = new array<string>();
     protected ref array<string> m_Tomas = new array<string>();
     protected ref array<string> m_Modelos = new array<string>();
@@ -205,6 +220,17 @@ class LFV_BancoGuias : Managed
         return true;
     }
 
+    protected bool LeerVisor(string ficha)
+    {
+        m_Visor.Clear();
+        if (!g_Game.ConfigIsExisting(ficha + " viewport1080")) return true;
+        g_Game.ConfigGetIntArray(ficha + " viewport1080", m_Visor);
+        if (m_Visor.Count() != 4) return false;
+        if (m_Visor.Get(2) < 440 || m_Visor.Get(2) > 1190 || m_Visor.Get(3) < 520) return false;
+        if (2 * m_Visor.Get(0) + m_Visor.Get(2) != 2190) return false;
+        return m_Visor.Get(1) >= 154 && m_Visor.Get(1) + m_Visor.Get(3) <= 968;
+    }
+
     protected bool Vincular()
     {
         int i;
@@ -234,7 +260,10 @@ class LFV_BancoGuias : Managed
         int i;
         int esquema;
         bool comun;
+        bool plano;
         string ficha;
+        int indiceCargador;
+        EntityAI cargador = null;
         bool elegida = false;
         string ruta = "CfgLFVWorkbenchAnchors";
         Limpiar();
@@ -263,7 +292,16 @@ class LFV_BancoGuias : Managed
                 if (esquema != 2 || !g_Game.ConfigIsExisting(ficha + " pixels900") || g_Game.ConfigGetInt(ficha + " pixels900") != 1) return Rechazo("rectangulo_sin_medicion");
             }
             comun = esquema == 2 && g_Game.ConfigIsExisting(ficha + " sharedOrigin") && g_Game.ConfigGetInt(ficha + " sharedOrigin") == 1;
-            if (!m_Camara.PrepararFicha(vista, orientacionPedida, reposo, anchoPantalla, altoPantalla, m_Datos, comun)) return Rechazo(m_Camara.Motivo());
+            if (!LeerVisor(ficha)) return Rechazo("visor_invalido");
+            plano = g_Game.ConfigIsExisting(ficha + " centerPlane");
+            if (plano)
+            {
+                if (esquema != 2 || m_Visor.Count() != 4 || anchoPantalla != 1920 || altoPantalla != 1080) return Rechazo("rectangulo_sin_medicion");
+                if (g_Game.ConfigGetInt(ficha + " centerPlane") != 1) return Rechazo("ficha_invalida");
+            }
+            indiceCargador = m_Keys.Find("magazine");
+            if (m_Visor.Count() == 4 && indiceCargador > 0) cargador = m_Posibles.Get(indiceCargador);
+            if (!m_Camara.PrepararFicha(vista, orientacionPedida, reposo, anchoPantalla, altoPantalla, m_Datos, comun, m_Visor, cargador, plano)) return Rechazo(m_Camara.Motivo());
             if (!Vincular()) return false;
             elegida = true;
         }

@@ -105,6 +105,7 @@ class LFV_BancoUI extends UIScriptedMenu
 	protected CanvasWidget m_IconoDatos;
 	protected bool m_DatosPlegados;
 
+	protected ref array<float> m_Encuadre = new array<float>();
 	protected float m_Zoom = 1.0;
 
 
@@ -766,16 +767,60 @@ class LFV_BancoUI extends UIScriptedMenu
 		CargarPiezas();
 	}
 
+
+
+	protected void LeerEncuadre()
+	{
+		m_Encuadre.Clear();
+		if (!g_Game || !m_ArmaVista) return;
+		Weapon_Base armaVisible = Weapon_Base.Cast(m_ArmaVista.GetItem());
+		if (!armaVisible) return;
+		string clase = armaVisible.GetType();
+		string ruta = "CfgLFVArsenal PreviewFrames " + clase;
+		if (!g_Game.ConfigIsExisting(ruta)) return;
+
+		string baseMedida = "CfgLFVWorkbenchAnchors Weapons " + clase + " keepUnloadedFrame";
+		if (g_Game.ConfigIsExisting(baseMedida) && g_Game.ConfigGetInt(baseMedida) == 1)
+		{
+			if (armaVisible.GetMuzzleCount() < 1 || !armaVisible.GetMagazine(0)) return;
+		}
+		g_Game.ConfigGetFloatArray(ruta, m_Encuadre);
+		if (m_Encuadre.Count() != 5)
+		{
+			m_Encuadre.Clear();
+			return;
+		}
+		float x = m_Encuadre.Get(0);
+		float y = m_Encuadre.Get(1);
+		float w = m_Encuadre.Get(2);
+		float h = m_Encuadre.Get(3);
+		float z = m_Encuadre.Get(4);
+		if (!(w > 0 && h > 0 && z >= 0 && x - w * 0.5 >= 0 && x + w * 0.5 <= PANEL_ANCHO_DISENO && y - h * 0.5 >= 0 && y + h * 0.5 <= PANEL_ALTO_DISENO))
+			m_Encuadre.Clear();
+	}
+
 	protected void PositionPreview()
 	{
 		if (!m_ArmaVista) return;
 		float centerX = 1055;
+		float centerY = 508;
 		float wide = 1190;
+		float tall = 436;
+		float depth = 0;
+		if (m_Encuadre.Count() == 5)
+		{
+			centerX = m_Encuadre.Get(0);
+			centerY = m_Encuadre.Get(1);
+			wide = m_Encuadre.Get(2);
+			tall = m_Encuadre.Get(3);
+			depth = m_Encuadre.Get(4);
+		}
 		float width = wide * m_Zoom;
-		float height = 436 * m_Zoom;
+		float height = tall * m_Zoom;
 		m_ArmaVista.SetSize(width * m_EscalaPanel, height * m_EscalaPanel);
-		m_ArmaVista.SetPos((centerX - width * 0.5 + m_PanX) * m_EscalaPanel, (508 - height * 0.5 + m_PanY) * m_EscalaPanel);
+		m_ArmaVista.SetPos((centerX - width * 0.5 + m_PanX) * m_EscalaPanel, (centerY - height * 0.5 + m_PanY) * m_EscalaPanel);
 		m_ArmaVista.SetModelOrientation(m_Orientation);
+		if (m_ArmaVista.GetItem()) m_ArmaVista.SetModelPosition(Vector(0, 0, depth));
 	}
 
 
@@ -1195,6 +1240,7 @@ class LFV_BancoUI extends UIScriptedMenu
 			SetT(m_ArmaNombre, "#STR_LFV_WB_ARMA_SIN_ARMA", COL_TEXTO);
 			SetT(m_ArmaEstado, "#STR_LFV_WB_ARMA_SIN_ARMAS", COL_AMBAR);
 			m_Preview.Cerrar();
+			m_Encuadre.Clear();
 			AjustarLinea(m_PreviewLabel, "", COL_TEXTO2, 16);
 			if (m_ArmaVista)
 				m_ArmaVista.SetItem(null);
@@ -1215,6 +1261,7 @@ class LFV_BancoUI extends UIScriptedMenu
 				AjustarLinea(m_PreviewLabel, Widget.TranslateString("#STR_LFV_WB_UI_PREVIA"), COL_AMBAR, 16);
 			else
 				AjustarLinea(m_PreviewLabel, Widget.TranslateString("#STR_LFV_WB_UI_ACTUAL"), COL_TEXTO2, 16);
+			LeerEncuadre();
 			PositionPreview();
 		}
 		PintarEstadoArma();

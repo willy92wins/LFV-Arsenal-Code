@@ -16,6 +16,16 @@ class LFV_NestedOptics
 {
 
 
+	static ItemOptics UpperHKV(Weapon_Base rifle, ItemOptics handle)
+	{
+		if (!rifle || !handle || rifle.GetType() != "TK_G36" || handle.GetType() != LFV_Compat.HKV_CARRY) return null;
+		if (rifle.GetAttachedOptics() != handle || rifle.FindAttachmentBySlotName("LFV_ReceiverOptic") != handle) return null;
+		ItemOptics upper = ItemOptics.Cast(handle.FindAttachmentBySlotName("LFV_HGOptic"));
+		if (!upper || upper.GetType() != LFV_Compat.HKV_RED || upper.GetHierarchyParent() != handle) return null;
+		return upper;
+	}
+
+
 
 	static ItemOptics FindOptics(Weapon_Base weapon)
 	{
@@ -113,11 +123,17 @@ modded class Weapon_Base
 {
 	override bool CanEnterIronsights()
 	{
-		if (!GetAttachedOptics())
+		ItemOptics direct = GetAttachedOptics();
+		if (direct && direct.GetType() == LFV_Compat.HKV_CARRY)
+		{
+			if (!LFV_NestedOptics.UpperHKV(this, direct)) return false;
+		}
+		if (!direct)
 		{
 			ItemOptics nested = LFV_NestedOptics.FindOptics(this);
 			if (nested)
 			{
+				if (nested.GetType() == LFV_Compat.HKV_CARRY) return false;
 				return nested.HasWeaponIronsightsOverride();
 			}
 		}
@@ -127,6 +143,12 @@ modded class Weapon_Base
 	override void OnItemLocationChanged(EntityAI old_owner, EntityAI new_owner)
 	{
 		super.OnItemLocationChanged(old_owner, new_owner);
+
+		if (old_owner != new_owner && PlayerBase.Cast(new_owner) && GetType() == "TK_G36")
+		{
+			ItemOptics handleHKV = GetAttachedOptics();
+			if (handleHKV && handleHKV.GetType() == LFV_Compat.HKV_CARRY) SetWasIronSight(false);
+		}
 		PlayerBase player;
 		if (PlayerBase.CastTo(player, old_owner) && !GetAttachedOptics())
 		{
@@ -166,18 +188,40 @@ modded class DayZPlayerCameraIronsights
 				m_opticsHasWeaponOverride = m_opticsUsed.HasWeaponIronsightsOverride();
 			}
 		}
+		if (m_opticsHasWeaponOverride && m_opticsUsed && m_opticsUsed.GetType() == LFV_Compat.HKV_CARRY)
+		{
+			if (!LFV_NestedOptics.UpperHKV(m_weaponUsed, m_opticsUsed)) m_opticsHasWeaponOverride = false;
+		}
 	}
 };
 
 modded class DayZPlayerImplement
 {
 	protected ItemOptics m_LFVHiddenOptic2D = null;
+	protected ItemOptics m_LFVHiddenUpperHKV = null;
+
+	protected void LFVRestoreUpperHKV()
+	{
+		if (!m_LFVHiddenUpperHKV) return;
+		m_LFVHiddenUpperHKV.SetInvisible(false);
+		m_LFVHiddenUpperHKV = null;
+	}
 
 	override void SwitchOptics(ItemOptics optic, bool state)
 	{
+
+
+		if (state && m_CameraIronsight && optic && optic.GetType() == LFV_Compat.HKV_CARRY) SetIronsights(false);
 		super.SwitchOptics(optic, state);
 		if (!g_Game || g_Game.IsHeadlessOrDedicatedServer())
 			return;
+		LFVRestoreUpperHKV();
+		if (optic && optic.GetType() == LFV_Compat.HKV_CARRY)
+		{
+
+
+			optic.UseWeaponIronsightsOverride(false);
+		}
 		if (state && optic && !optic.IsSightOnly() && optic.IsUsingOptics2DModel() && optic.GetType().IndexOf("TK_") == 0)
 		{
 			if (m_LFVHiddenOptic2D && m_LFVHiddenOptic2D != optic)
@@ -186,6 +230,11 @@ modded class DayZPlayerImplement
 			}
 			optic.SetInvisible(true);
 			m_LFVHiddenOptic2D = optic;
+			if (optic.GetType() == LFV_Compat.HKV_CARRY)
+			{
+				m_LFVHiddenUpperHKV = LFV_NestedOptics.UpperHKV(Weapon_Base.Cast(GetEntityInHands()), optic);
+				if (m_LFVHiddenUpperHKV) m_LFVHiddenUpperHKV.SetInvisible(true);
+			}
 		}
 		else if (!state && m_LFVHiddenOptic2D)
 		{
@@ -203,6 +252,7 @@ modded class DayZPlayerImplement
 			nested = LFV_NestedOptics.FindOptics(wb);
 		}
 		super.ExitSights();
+		LFVRestoreUpperHKV();
 		if (nested)
 		{
 			SwitchOptics(nested, false);

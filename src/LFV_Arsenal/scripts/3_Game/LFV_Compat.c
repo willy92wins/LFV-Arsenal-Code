@@ -114,6 +114,18 @@ class LFV_Compat
 	static const string STOCK_G36_STD = "TK_G36_HK_Buttstock_Bttstck";
 
 
+	static const string HKV_CARRY = "TK_G36_Hensoldt_HKV_Carry_Handle_3x_Optic";
+	static const string HKV_RED = "TK_Base_Hensoldt_HKV_Red_Dot_Sight_Optic";
+	static const string UZI_TOP = "TK_Uzi_Stormwerkz_Top_Cover_Rail_Mount";
+
+	static bool IsUziTopSight(string partName)
+	{
+		if (partName == "TK_EOTech_EXPS3_Optic") return true;
+		if (partName == "TK_All_Belomo_PK_06_Optic") return true;
+		return partName == "TK_All_Vortex_Razor_AMG_UH_1_Optic";
+	}
+
+
 
 
 	static int Check(LFV_WeaponProfile w, LFV_PartDefinition part, string slotKey)
@@ -197,8 +209,41 @@ class LFV_Compat
 	}
 
 
+	static bool FitsOKP7(string rootType, string sightType, bool receiverSlot)
+	{
+		if (sightType != "TK_Dovetail_EKB_OKP7_Dovetail_Optic" && sightType != "TK_AK10x_EKB_OKP7_Dovetail_Optic" && sightType != "TK_SVD_EKB_OKP7_Dovetail_Optic"
+			&& sightType != "TK_SR3M_EKB_OKP7_Dovetail_Optic"
+			&& sightType != "TK_Saiga12K_EKB_OKP7_Dovetail_Optic"
+			&& sightType != "TK_VEPR101_EKB_OKP7_Dovetail_Optic"
+			&& sightType != "TK_VSS_EKB_OKP7_Dovetail_Optic"
+			&& sightType != "TK_Val_EKB_OKP7_Dovetail_Optic") return true;
+		string expectedSight = "";
+		if (rootType == "TK_AK101" || rootType == "TK_AK102" || rootType == "TK_AK103" || rootType == "TK_AK104")
+			expectedSight = "TK_AK10x_EKB_OKP7_Dovetail_Optic";
+		if (rootType == "TK_SVD")
+			expectedSight = "TK_SVD_EKB_OKP7_Dovetail_Optic";
+
+		if (rootType == "TK_VAL") rootType = "TK_Val";
+		if (rootType == "TK_SR3M")
+			expectedSight = "TK_SR3M_EKB_OKP7_Dovetail_Optic";
+		if (rootType == "TK_Saiga12K")
+			expectedSight = "TK_Saiga12K_EKB_OKP7_Dovetail_Optic";
+		if (rootType == "TK_VEPR101")
+			expectedSight = "TK_VEPR101_EKB_OKP7_Dovetail_Optic";
+		if (rootType == "TK_VSS")
+			expectedSight = "TK_VSS_EKB_OKP7_Dovetail_Optic";
+		if (rootType == "TK_Val" || rootType == "TK_ValMod4")
+			expectedSight = "TK_Val_EKB_OKP7_Dovetail_Optic";
+		if (sightType == "TK_Dovetail_EKB_OKP7_Dovetail_Optic") return expectedSight == "";
+		return receiverSlot && sightType == expectedSight;
+	}
+
+
 	static int RuleType(LFV_PartDefinition part, string slotKey, LFV_WeaponProfile w)
 	{
+		string rootOKP = "";
+		if (w) rootOKP = "TK_" + w.profileId;
+		if (!FitsOKP7(rootOKP, part.className, slotKey == "receiver_optic")) return LFV_Reject.TYPE_INVALID;
 
 
 		if (slotKey == "hg_rail_top" && w && w.profileId != "SR2M" && part.className == "TK_All_DD_Offset_Flashlight_Mount_25mm_Mount")
@@ -209,6 +254,14 @@ class LFV_Compat
 			return LFV_Reject.TYPE_INVALID;
 		}
 		if (part.className == "TK_LFV_Armytek_Light" && (!w || w.profileId != "SR2M" || slotKey != "tactical")) return LFV_Reject.TYPE_INVALID;
+		if (part.className == HKV_CARRY && (!w || w.profileId != "G36" || slotKey != "receiver_optic")) return LFV_Reject.TYPE_INVALID;
+		if (part.className == HKV_RED && (!w || w.profileId != "G36" || slotKey != "hg_optic")) return LFV_Reject.TYPE_INVALID;
+		if (part.className == UZI_TOP && (!w || w.profileId != "Uzi" || slotKey != "receiver_optic")) return LFV_Reject.TYPE_INVALID;
+		if (w && w.profileId == "Uzi")
+		{
+			if (slotKey == "receiver_optic" && part.className != UZI_TOP) return LFV_Reject.TYPE_INVALID;
+			if (slotKey == "hg_optic" && !IsUziTopSight(part.className)) return LFV_Reject.TYPE_INVALID;
+		}
 
 		if (slotKey == "receiver_optic" && part.className == "TK_SR2M_Zenit_B17_Mount" && (!w || w.profileId != "SR2M")) return LFV_Reject.TYPE_INVALID;
 		if (w && w.profileId == "SR2M")
@@ -280,6 +333,12 @@ class LFV_Compat
 
 	private static int RuleInterface(LFV_WeaponProfile w, LFV_PartDefinition part, string slotKey, LFV_CompatState state)
 	{
+		if (state && w.profileId == "G36")
+		{
+
+			if (slotKey == "hg_optic" && ((part.className == HKV_RED) != (state.Occupant("receiver_optic") == HKV_CARRY))) return LFV_Reject.INTERFACE_MISMATCH;
+			if (slotKey == "receiver_optic" && state.IsOccupied("hg_optic") && ((part.className == HKV_CARRY) != (state.Occupant("hg_optic") == HKV_RED))) return LFV_Reject.INTERFACE_MISMATCH;
+		}
 		if (state && w.profileId == "SR2M")
 		{
 			if (slotKey == "receiver_optic" && part.className == "TK_SR2M_Zenit_B17_Mount" && state.IsOccupied("hg_rail_top")) return LFV_Reject.INTERFACE_MISMATCH;
@@ -603,6 +662,17 @@ class LFV_Compat
 			if (state && state.Occupant("light_ring") != "TK_All_DD_Offset_Flashlight_Mount_25mm_Mount") return LFV_Reject.DEPENDENCY_MISSING;
 			return LFV_Reject.NONE;
 		}
+		if (w && w.profileId == "G36" && slotKey == "hg_optic" && state && state.Occupant("receiver_optic") == HKV_CARRY)
+		{
+			if (!ExposesSlot(w, "receiver_optic")) return LFV_Reject.DEPENDENCY_MISSING;
+			return LFV_Reject.NONE;
+		}
+		if (w && w.profileId == "Uzi" && slotKey == "hg_optic")
+		{
+			if (!ExposesSlot(w, "receiver_optic")) return LFV_Reject.DEPENDENCY_MISSING;
+			if (state && (state.Occupant("receiver_optic") != UZI_TOP || !HasReceiverMount(state, "optic_pic1913"))) return LFV_Reject.DEPENDENCY_MISSING;
+			return LFV_Reject.NONE;
+		}
 		if (w && w.profileId == "SR2M" && slotKey == "hg_optic")
 		{
 			if (!ExposesSlot(w, "receiver_optic")) return LFV_Reject.DEPENDENCY_MISSING;
@@ -704,6 +774,9 @@ class LFV_Compat
 			LFV_PartDefinition other = LFV_AssemblyConfig.GetPart(state.Occupant(otherKey));
 			if (other == null) continue;
 			if (other.exclusiveGroup == "" || other.exclusiveGroup != part.exclusiveGroup) continue;
+
+			if (slotKey == "hg_optic" && otherKey == "receiver_optic" && part.className == HKV_RED && other.className == HKV_CARRY) continue;
+			if (slotKey == "receiver_optic" && otherKey == "hg_optic" && part.className == HKV_CARRY && other.className == HKV_RED) continue;
 			if (other.exclusiveGroup == "active_sight" && other.receiverMountInterfaces != "") continue;
 			return LFV_Reject.EXCLUSIVE_CONFLICT;
 		}

@@ -1266,6 +1266,11 @@ class CfgLFVArsenal
 		#include "config_ui\hud.hpp"
 	};
 
+	class PreviewFrames
+	{
+		#include "config_ui\encuadres.hpp"
+	};
+
 	class ItemShortNames
 	{
 		#include "config_ui\modelos.hpp"
@@ -1573,6 +1578,13 @@ class CfgLFVArsenal
 		{
 
 			#include "config_icons\att_optic.hpp"
+			class TK_AK10x_EKB_OKP7_Dovetail_Optic { icono = "set:dayz_inventory image:weaponoptics"; };
+			class TK_SVD_EKB_OKP7_Dovetail_Optic { icono = "set:dayz_inventory image:weaponoptics"; };
+			class TK_SR3M_EKB_OKP7_Dovetail_Optic { icono = "set:dayz_inventory image:weaponoptics"; };
+			class TK_Saiga12K_EKB_OKP7_Dovetail_Optic { icono = "set:dayz_inventory image:weaponoptics"; };
+			class TK_VEPR101_EKB_OKP7_Dovetail_Optic { icono = "set:dayz_inventory image:weaponoptics"; };
+			class TK_VSS_EKB_OKP7_Dovetail_Optic { icono = "set:dayz_inventory image:weaponoptics"; };
+			class TK_Val_EKB_OKP7_Dovetail_Optic { icono = "set:dayz_inventory image:weaponoptics"; };
 			#include "config_icons\att_muzzle.hpp"
 			#include "config_icons\att_mount.hpp"
 			class TK_LFV_Armytek_Light { icono = "LFV_Arsenal/GUI/icons/slots/slot_tactical.paa"; };
@@ -2524,6 +2536,7 @@ class CfgVehicles
 	#include "config_parts\pd.hpp"
 	#include "config_parts\pp-19-01.hpp"
 	#include "config_attachments\optic.hpp"
+	#include "config_attachments\optic_okp7.hpp"
 	#include "config_attachments\muzzle.hpp"
 	#include "config_attachments\mount.hpp"
 	#include "config_attachments\light.hpp"
@@ -4585,6 +4598,12 @@ class CfgNonAIVehicles
 	#include "config_nonai\att_grip_proxies.hpp"
 	#include "config_nonai\att_stock_proxies.hpp"
 	#include "config_nonai\att_muzzle_proxies.hpp"
+	class Proxyscope_base_hensoldt_hkv_red_dot_sight: ProxyAttachment
+	{
+		scope = 2;
+		inventorySlot = "LFV_HGOptic";
+		model = "\LFV_Arsenal\data\attachments\models\scope_base_hensoldt_hkv_red_dot_sight.p3d";
+	};
 	class Proxymount_sr2m_tochmash_med_rail: ProxyAttachment
 	{
 		scope = 2;

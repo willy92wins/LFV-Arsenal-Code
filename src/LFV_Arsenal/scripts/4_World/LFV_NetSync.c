@@ -225,20 +225,14 @@ class LFV_NetProto
 	static const int STATE_TTL_MS = 900000;
 };
 
+#ifdef SERVER
 
 
-
-class LFV_NetWeaponState
+modded class Weapon_Base
 {
-	int revision;
-	int lastUseMs;
-
-	void LFV_NetWeaponState()
-	{
-		revision = 0;
-		lastUseMs = 0;
-	}
+	int m_LFV_AssemblyRevision;
 };
+#endif
 
 
 
@@ -370,7 +364,6 @@ class LFV_NetTicket : Managed
 class LFV_NetSync
 {
 
-	static ref map<string, ref LFV_NetWeaponState> s_WeaponStates;
 	static ref map<string, int> s_LastCommandMs;
 
 
@@ -664,72 +657,17 @@ class LFV_NetSync
 		if (kind == COUNT_REJECT) cnt.m_Rejects = cnt.m_Rejects + 1;
 	}
 
-	static LFV_NetWeaponState StateFor(Weapon_Base weapon, bool create)
-	{
-		if (weapon == null) return null;
-		int low = 0;
-		int high = 0;
-		weapon.GetNetworkID(low, high);
-		if (!HasNetId(low, high)) return null;
-		string key = NetKey(low, high);
-		if (s_WeaponStates == null) s_WeaponStates = new map<string, ref LFV_NetWeaponState>();
-		LFV_NetWeaponState st = null;
-		if (s_WeaponStates.Contains(key)) st = s_WeaponStates.Get(key);
-		if (st == null)
-		{
-			if (!create) return null;
-			st = new LFV_NetWeaponState();
-
-
-			st.lastUseMs = GetGame().GetTime();
-			s_WeaponStates.Set(key, st);
-			PruneStates();
-		}
-		st.lastUseMs = GetGame().GetTime();
-		return st;
-	}
-
-
-
-	static void PruneStates()
-	{
-		if (s_WeaponStates == null) return;
-		if (s_WeaponStates.Count() <= LFV_NetProto.MAX_STATES) return;
-		int now = GetGame().GetTime();
-		array<string> dead = new array<string>();
-		int count = s_WeaponStates.Count();
-		for (int i = 0; i < count; i++)
-		{
-			string key = s_WeaponStates.GetKey(i);
-			LFV_NetWeaponState st = s_WeaponStates.GetElement(i);
-			if (st == null)
-			{
-				dead.Insert(key);
-				continue;
-			}
-			if (now - st.lastUseMs > LFV_NetProto.STATE_TTL_MS) dead.Insert(key);
-		}
-		for (int j = 0; j < dead.Count(); j++)
-		{
-			s_WeaponStates.Remove(dead.Get(j));
-		}
-	}
-
 	static int ServerRevision(Weapon_Base weapon)
 	{
 		if (weapon == null) return -1;
-		LFV_NetWeaponState st = StateFor(weapon, false);
-		if (st == null) return 0;
-		return st.revision;
+		return weapon.m_LFV_AssemblyRevision;
 	}
 
 	static void BumpRevision(Weapon_Base weapon)
 	{
 		if (weapon == null) return;
-		LFV_NetWeaponState st = StateFor(weapon, true);
-		if (st == null) return;
-		st.revision = st.revision + 1;
-		if (st.revision < 0) st.revision = 1;
+		weapon.m_LFV_AssemblyRevision = weapon.m_LFV_AssemblyRevision + 1;
+		if (weapon.m_LFV_AssemblyRevision < 0) weapon.m_LFV_AssemblyRevision = 1;
 	}
 
 

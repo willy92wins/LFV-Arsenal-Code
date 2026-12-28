@@ -223,6 +223,26 @@ class LFV_HandguardSlotExclusivity
 		}
 
 
+		if (host.GetType() == LFV_Compat.UZI_TOP)
+		{
+			if (slotId != s_SlotHGOptic) return true;
+			GameInventory topInventory = host.GetInventory();
+			if (!topInventory || (topInventory.AttachmentCount() > 0 && !topInventory.FindAttachment(slotId))) return true;
+			EntityAI ownerUzi = host.GetHierarchyParent();
+			if (!ownerUzi) return false;
+			GameInventory upperParent = ownerUzi.GetInventory();
+			if (!upperParent) return true;
+			if (ownerUzi.GetType() == "TK_Uzi") return upperParent.FindAttachment(s_SlotReceiverOptic) != host;
+			if (Weapon_Base.Cast(ownerUzi)) return true;
+			return upperParent.HasAttachment(host);
+		}
+		if (slotId == s_SlotHGOptic || slotId == s_SlotTactical)
+		{
+			Weapon_Base priorUzi = Weapon_Base.Cast(host.GetHierarchyParent());
+			if (priorUzi && priorUzi.GetType() == "TK_Uzi" && priorUzi.GetInventory() && priorUzi.GetInventory().FindAttachment(s_SlotReceiverOptic) == host) return true;
+		}
+
+
 
 		if (host.GetType() == "TK_SR2M_Tochmash_Med_Rail_Mount")
 			return slotId == s_SlotHGOptic || slotId == s_SlotForegrip || slotId == s_SlotBipod || slotId == s_SlotTactical;
@@ -758,6 +778,29 @@ class LFV_HandguardSlotExclusivity
 		return false;
 	}
 
+
+
+	protected static bool UziSightFits(EntityAI sight)
+	{
+		if (!sight || !LFV_Compat.IsUziTopSight(sight.GetType())) return false;
+		GameInventory sightInv = sight.GetInventory();
+		if (!sightInv) return false;
+		if (sightInv.AttachmentCount() == 0) return true;
+		int batteryId = LFV_AssemblyConfig.SlotIdByKey("optic_battery");
+		if (!InventorySlots.IsSlotIdValid(batteryId) || sightInv.AttachmentCount() != 1) return false;
+		EntityAI cellUzi = sightInv.FindAttachment(batteryId);
+		return cellUzi && cellUzi.GetInventory() && cellUzi.GetInventory().AttachmentCount() == 0;
+	}
+
+	protected static bool UziTopFits(EntityAI rail)
+	{
+		GameInventory railInv = rail.GetInventory();
+		if (!railInv) return false;
+		if (railInv.AttachmentCount() == 0) return true;
+		if (railInv.AttachmentCount() != 1 || !InventorySlots.IsSlotIdValid(s_SlotHGOptic)) return false;
+		return UziSightFits(railInv.FindAttachment(s_SlotHGOptic));
+	}
+
 	static bool IsRailCompatible(EntityAI host, EntityAI attachment, int slotId)
 	{
 		if (!host || !attachment)
@@ -765,6 +808,41 @@ class LFV_HandguardSlotExclusivity
 
 
 		bool missingSeat = IsUnmappedSlot(host, slotId);
+
+		if (host.GetType() == LFV_Compat.HKV_CARRY || attachment.GetType() == LFV_Compat.HKV_RED || attachment.GetType() == LFV_Compat.HKV_CARRY || (host.GetType() == LFV_Compat.HKV_RED && host.GetHierarchyParent() && host.GetHierarchyParent().GetType() == LFV_Compat.HKV_CARRY))
+		{
+			if (host.IsStoreLoad() || attachment.IsStoreLoad()) return true;
+			if (!InventorySlots.IsSlotIdValid(slotId) || !host.GetInventory()) return false;
+			if (host.GetInventory().FindAttachment(slotId) == attachment) return true;
+			GameInventory upperInventory = attachment.GetInventory();
+			if (missingSeat || !upperInventory) return false;
+			if (host.GetType() == LFV_Compat.HKV_CARRY)
+			{
+				if (slotId != s_SlotHGOptic || attachment.GetType() != LFV_Compat.HKV_RED || upperInventory.AttachmentCount() != 0) return false;
+
+				EntityAI holderHKV = host.GetHierarchyParent();
+				Weapon_Base ownerHKV = Weapon_Base.Cast(holderHKV);
+				if (ownerHKV && (ownerHKV.GetType() != "TK_G36" || !ownerHKV.GetInventory() || ownerHKV.GetInventory().FindAttachment(s_SlotReceiverOptic) != host)) return false;
+				if (holderHKV && !ownerHKV && holderHKV.GetInventory())
+				{
+					if (holderHKV.GetInventory().FindAttachment(s_SlotReceiverOptic) == host || holderHKV.GetInventory().FindAttachment(s_SlotHGOptic) == host) return false;
+				}
+				return true;
+			}
+			if (host.GetType() != "TK_G36" || slotId != s_SlotReceiverOptic || attachment.GetType() != LFV_Compat.HKV_CARRY) return false;
+			if (upperInventory.AttachmentCount() > 0)
+			{
+				EntityAI redHKV = upperInventory.FindAttachment(s_SlotHGOptic);
+				if (upperInventory.AttachmentCount() != 1 || !redHKV || redHKV.GetType() != LFV_Compat.HKV_RED || !redHKV.GetInventory() || redHKV.GetInventory().AttachmentCount() != 0) return false;
+			}
+
+		}
+		else if (slotId == s_SlotReceiverOptic && host.GetType() == "TK_G36" && attachment.GetInventory())
+		{
+			EntityAI otherUpper = attachment.GetInventory().FindAttachment(s_SlotHGOptic);
+			if (otherUpper && otherUpper.GetType() == LFV_Compat.HKV_RED) missingSeat = true;
+		}
+		if (!LFV_Compat.FitsOKP7(host.GetType(), attachment.GetType(), InventorySlots.IsSlotIdValid(slotId) && slotId == s_SlotReceiverOptic)) missingSeat = true;
 		if (slotId == s_SlotHGRailTop)
 		{
 			if (host.GetType() == "TK_SR2M")
@@ -788,6 +866,26 @@ class LFV_HandguardSlotExclusivity
 		if (host.GetType() == "TK_LFV_Armytek_Light")
 		{
 			if (slotId != s_SlotBatteryD || attachment.GetType() != "Battery9V" || !LightChainFits(attachment)) missingSeat = true;
+		}
+		if (slotId == s_SlotReceiverOptic && host.GetType() == "TK_Uzi")
+		{
+			GameInventory uziRoot = host.GetInventory();
+			if (!uziRoot || attachment.GetType() != LFV_Compat.UZI_TOP) missingSeat = true;
+			else
+			{
+				EntityAI currentUzi = uziRoot.FindAttachment(slotId);
+				if (currentUzi && currentUzi != attachment) missingSeat = true;
+			}
+		}
+		if (attachment.GetType() == LFV_Compat.UZI_TOP)
+		{
+			if (host.GetType() != "TK_Uzi" || slotId != s_SlotReceiverOptic || !UziTopFits(attachment)) missingSeat = true;
+		}
+		if (host.GetType() == LFV_Compat.UZI_TOP)
+		{
+			GameInventory upperUzi = host.GetInventory();
+			if (slotId != s_SlotHGOptic || !upperUzi || !UziSightFits(attachment)) missingSeat = true;
+			else if (upperUzi.AttachmentCount() > 0 && upperUzi.FindAttachment(slotId) != attachment) missingSeat = true;
 		}
 
 		EntityAI visorB17 = null;
@@ -1280,6 +1378,46 @@ class LFV_HandguardSlotExclusivity
 
 modded class ItemBase
 {
+	override void OnWasAttached(EntityAI parent, int slot_id)
+	{
+		super.OnWasAttached(parent, slot_id);
+		if (!parent || GetType() != LFV_Compat.HKV_CARRY || parent.GetType() != "TK_G36") return;
+		Weapon_Base rifleHKV = Weapon_Base.Cast(parent);
+		if (rifleHKV && !IsStoreLoad() && !rifleHKV.IsStoreLoad()) rifleHKV.SetWasIronSight(false);
+	}
+
+	override void OnWasDetached(EntityAI parent, int slot_id)
+	{
+		super.OnWasDetached(parent, slot_id);
+		if (!g_Game || g_Game.IsHeadlessOrDedicatedServer() || !parent) return;
+
+
+		ItemOptics handleHKV;
+		Weapon_Base rifleHKV;
+		if (GetType() == LFV_Compat.HKV_RED && parent.GetType() == LFV_Compat.HKV_CARRY)
+		{
+			handleHKV = ItemOptics.Cast(parent);
+			rifleHKV = Weapon_Base.Cast(parent.GetHierarchyParent());
+		}
+		else if (GetType() == LFV_Compat.HKV_CARRY && parent.GetType() == "TK_G36")
+		{
+			handleHKV = ItemOptics.Cast(this);
+			rifleHKV = Weapon_Base.Cast(parent);
+		}
+		else return;
+		SetInvisible(false);
+		if (!handleHKV || !rifleHKV || rifleHKV.GetType() != "TK_G36") return;
+		bool activeHKV = handleHKV.IsUsingWeaponIronsightsOverride() || handleHKV.IsInOptics();
+		PlayerBase ownerHKV = PlayerBase.Cast(g_Game.GetPlayer());
+		if (activeHKV && ownerHKV && ownerHKV.GetEntityInHands() == rifleHKV)
+		{
+			ownerHKV.ExitSights();
+			if (handleHKV.IsInOptics()) ownerHKV.SwitchOptics(handleHKV, false);
+			rifleHKV.SetWasIronSight(false);
+		}
+		handleHKV.UseWeaponIronsightsOverride(false);
+	}
+
 #ifdef SERVER
 
 
@@ -1488,6 +1626,8 @@ modded class Weapon_Base
 
 	protected string LFVOpticaSolicitada(string kind)
 	{
+
+		if (!LFV_Compat.FitsOKP7(kind, "TK_Dovetail_EKB_OKP7_Dovetail_Optic", true)) return "";
 		switch (kind)
 		{
 			case "TK_AK101":
@@ -1732,6 +1872,9 @@ modded class Weapon_Base
 
 	bool LFVAdmiteGuardamanosAK104()
 	{
+
+
+		if (GetType() == "TK_AK104" && LFVOpticaSolicitada("TK_AK104") == "") return true;
 		return m_LFVAdmiteGuardamanosAK104;
 	}
 

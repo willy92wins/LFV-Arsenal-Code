@@ -131,6 +131,15 @@ class LFV_DebugSpawn
 
 	protected static void MontarPieza(Weapon_Base arma, string cls)
 	{
+
+		if (cls == "TK_EOTech_EXPS3_Optic" && arma.GetType() == "TK_Uzi")
+		{
+			EntityAI tapa = LFV_AssemblyService.InSlot(arma, "receiver_optic");
+			if (!tapa || !tapa.GetInventory() || tapa.GetType() != "TK_Uzi_Stormwerkz_Top_Cover_Rail_Mount") return;
+			int toma = InventorySlots.GetSlotIdFromString("LFV_HGOptic");
+			if (InventorySlots.IsSlotIdValid(toma)) tapa.GetInventory().CreateAttachmentEx(cls, toma);
+			return;
+		}
 		array<string> slots = new array<string>;
 		g_Game.ConfigGetTextArray("CfgVehicles " + cls + " inventorySlot", slots);
 		if (slots.Count() == 0) return;
@@ -367,7 +376,7 @@ class TK_AK101 extends AK101
 		kit.Insert("TK_AK74M_Izhmash_AK74M_Bttstck");
 		kit.Insert("TK_AK_Izhmash_AK74_Plastic_Grip");
 		kit.Insert("TK_AK_Izhmash_AK101_556x45_Muzzle");
-		kit.Insert("TK_Dovetail_EKB_OKP7_Dovetail_Optic");
+		kit.Insert("TK_AK10x_EKB_OKP7_Dovetail_Optic");
 		LFV_DebugSpawn.Poblar(this, kit, "TK_Mag_AK_6L29_30Rnd");
 	}
 };
@@ -381,7 +390,7 @@ class TK_AK102 extends AK101
 		kit.Insert("TK_AK74M_Izhmash_AK74M_Ak102_Bttstck");
 		kit.Insert("TK_AK_Izhmash_AK74_Plastic_Ak102_Grip");
 		kit.Insert("TK_AK102_Izhmash_556x45_Muzzle");
-		kit.Insert("TK_Dovetail_EKB_OKP7_Dovetail_Optic");
+		kit.Insert("TK_AK10x_EKB_OKP7_Dovetail_Optic");
 		LFV_DebugSpawn.Poblar(this, kit, "TK_Mag_AK_6L29_30Rnd");
 	}
 };
@@ -395,7 +404,7 @@ class TK_AK103 extends AK101
 		kit.Insert("TK_AK74M_Izhmash_AK74M_Ak103_Bttstck");
 		kit.Insert("TK_AK_Izhmash_AK74_Plastic_Ak103_Grip");
 		kit.Insert("TK_AK103_Izhmash_762x39_Muzzle");
-		kit.Insert("TK_Dovetail_EKB_OKP7_Dovetail_Optic");
+		kit.Insert("TK_AK10x_EKB_OKP7_Dovetail_Optic");
 		LFV_DebugSpawn.Poblar(this, kit, "TK_Mag_AK_6l10_30Rnd");
 	}
 };
@@ -408,7 +417,7 @@ class TK_AK104 extends AKM
 		kit.Insert("TK_AK74M_Izhmash_AK74M_Ak104_Bttstck");
 		kit.Insert("TK_AK_Izhmash_AK74_Plastic_Ak104_Grip");
 		kit.Insert("TK_AK_Izhmash_AKM_762x39_Muzzle");
-		kit.Insert("TK_Dovetail_EKB_OKP7_Dovetail_Optic");
+		kit.Insert("TK_AK10x_EKB_OKP7_Dovetail_Optic");
 		kit.Insert("TK_AK_Izhmash_AK74M_Plastic_Ak104_Hndgrd");
 		LFV_DebugSpawn.Poblar(this, kit, "TK_Mag_AK_6l10_30Rnd");
 	}
@@ -1353,7 +1362,7 @@ class TK_SR3M extends Vikhr
 		kit.Insert("TK_SR3M_Tochmash_Hndgrd");
 		kit.Insert("TK_VSS_Tochmash_Wood_Bttstck");
 		kit.Insert("TK_VAL_Tochmash_Grip");
-		kit.Insert("TK_Dovetail_EKB_OKP7_Dovetail_Optic");
+		kit.Insert("TK_SR3M_EKB_OKP7_Dovetail_Optic");
 		LFV_DebugSpawn.Poblar(this, kit, "TK_Mag_VSS_VSS_Val_30Rnd");
 	}
 };
@@ -1395,7 +1404,7 @@ class TK_SVD extends SVD
 		array<string> kit = new array<string>;
 		kit.Insert("TK_SVDS_Izhmash_Svd_Bttstck");
 		kit.Insert("TK_SVDS_Izhmash_Svd_Grip");
-		kit.Insert("TK_Dovetail_EKB_OKP7_Dovetail_Optic");
+		kit.Insert("TK_SVD_EKB_OKP7_Dovetail_Optic");
 		LFV_DebugSpawn.Poblar(this, kit, "TK_Mag_SVD_10Rnd");
 	}
 };
@@ -1421,7 +1430,7 @@ class TK_Saiga12K extends Saiga
 		kit.Insert("TK_Saiga12_Fold_AK_Bttstck");
 		kit.Insert("TK_AK_Izhmash_AK74_Plastic_Saiga12k_Grip");
 		kit.Insert("TK_Saiga12_12g_Muzzle");
-		kit.Insert("TK_Dovetail_EKB_OKP7_Dovetail_Optic");
+		kit.Insert("TK_Saiga12K_EKB_OKP7_Dovetail_Optic");
 		LFV_DebugSpawn.Poblar(this, kit, "TK_Mag_Saiga12_Sb5_5Rnd");
 	}
 };
@@ -1517,6 +1526,7 @@ class TK_Uzi extends MP5K_Base
 		array<string> kit = new array<string>;
 		kit.Insert("TK_Uzi_Iwi_Type_6_Bttstck");
 		kit.Insert("TK_Uzi_Iwi_3_Lug_Barrel_Thread_Protector_9x19_Muzzle");
+		kit.Insert("TK_Uzi_Stormwerkz_Top_Cover_Rail_Mount");
 		kit.Insert("TK_EOTech_EXPS3_Optic");
 		LFV_DebugSpawn.Poblar(this, kit, "TK_Mag_Uzi_32Rnd");
 	}
@@ -1538,7 +1548,7 @@ class TK_VEPR101 extends AK101
 	override void OnDebugSpawn()
 	{
 		array<string> kit = new array<string>;
-		kit.Insert("TK_Dovetail_EKB_OKP7_Dovetail_Optic");
+		kit.Insert("TK_VEPR101_EKB_OKP7_Dovetail_Optic");
 		LFV_DebugSpawn.Poblar(this, kit, "TK_Mag_VeprHunter_VPO101_5Rnd");
 	}
 };
@@ -1588,7 +1598,7 @@ class TK_VSS extends VSS_Base
 	{
 		array<string> kit = new array<string>;
 		kit.Insert("TK_VSS_Tochmash_Silencer_Suppressor");
-		kit.Insert("TK_Dovetail_EKB_OKP7_Dovetail_Optic");
+		kit.Insert("TK_VSS_EKB_OKP7_Dovetail_Optic");
 		LFV_DebugSpawn.Poblar(this, kit, "TK_Mag_VSS_6L24_10Rnd");
 	}
 };
@@ -1599,7 +1609,7 @@ class TK_Val extends ASVAL
 	{
 		array<string> kit = new array<string>;
 		kit.Insert("TK_VAL_Tochmash_Silencer_Suppressor");
-		kit.Insert("TK_Dovetail_EKB_OKP7_Dovetail_Optic");
+		kit.Insert("TK_Val_EKB_OKP7_Dovetail_Optic");
 		LFV_DebugSpawn.Poblar(this, kit, "TK_Mag_VSS_VSS_Val_30Rnd");
 	}
 };
@@ -1610,7 +1620,7 @@ class TK_ValMod4 extends ASVAL
 	{
 		array<string> kit = new array<string>;
 		kit.Insert("TK_ValMod4_NB_Silencer_Suppressor");
-		kit.Insert("TK_Dovetail_EKB_OKP7_Dovetail_Optic");
+		kit.Insert("TK_Val_EKB_OKP7_Dovetail_Optic");
 		LFV_DebugSpawn.Poblar(this, kit, "TK_Mag_VSS_VSS_Val_30Rnd");
 	}
 };

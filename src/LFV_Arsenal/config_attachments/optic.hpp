@@ -4,6 +4,11 @@
 
 
 
+	class LFV_Precarga_VistaOriental: Inventory_Base
+	{
+		scope = 0;
+		model = "\LFV_Arsenal\data\attachments\models\lfv_vista_oriental.p3d";
+	};
 	class TK_25_4mm_VOMZ_Pilad_4x32m_Optic: ItemOptics_Base
 	{
 		model = "LFV_Arsenal\data\attachments\models\scope_25_4mm_vomz_pilad_4x32m.p3d";
@@ -40,8 +45,8 @@
 			memoryPointCamera = "eyeScope";
 			cameraDir = "cameraDir";
 			useModelOptics = 1;
-			modelOptics = "\DZ\weapons\attachments\optics\opticview_pso1_vss.p3d";
-			preloadOpticType = "Preload2DOptic_Pso1_VSS";
+			modelOptics = "\LFV_Arsenal\data\attachments\models\lfv_vista_oriental.p3d";
+			preloadOpticType = "LFV_Precarga_VistaOriental";
 			opticsDisablePeripherialVision = 0.67;
 			opticsFlare = 1;
 			opticsPPEffects[] = {"OpticsCHAbera3", "OpticsBlur1"};
@@ -117,9 +122,9 @@
 			opticsFlare = 1;
 			opticsPPEffects[] = {"OpticsCHAbera3", "OpticsBlur1"};
 			opticsZoomMin = 0.523600;
-			opticsZoomMax = 0.098150;
+			opticsZoomMax = 0.133775;
 			opticsZoomInit = 0.523600;
-			discretefov[] = {0.523600, 0.098150};
+			discretefov[] = {0.523600, 0.133775};
 			discreteInitIndex = 0;
 			distanceZoomMin = 100;
 			distanceZoomMax = 600;
@@ -191,9 +196,9 @@
 			opticsFlare = 1;
 			opticsPPEffects[] = {"OpticsCHAbera3", "OpticsBlur1"};
 			opticsZoomMin = 0.523600;
-			opticsZoomMax = 0.065433;
+			opticsZoomMax = 0.089257;
 			opticsZoomInit = 0.523600;
-			discretefov[] = {0.523600, 0.130867, 0.065433};
+			discretefov[] = {0.523600, 0.178160, 0.089257};
 			discreteInitIndex = 0;
 			distanceZoomMin = 100;
 			distanceZoomMax = 600;
@@ -410,9 +415,9 @@
 			opticsFlare = 1;
 			opticsPPEffects[] = {"OpticsCHAbera3", "OpticsBlur1"};
 			opticsZoomMin = 0.523600;
-			opticsZoomMax = 0.049075;
+			opticsZoomMax = 0.066962;
 			opticsZoomInit = 0.523600;
-			discretefov[] = {0.523600, 0.098150, 0.049075};
+			discretefov[] = {0.523600, 0.133775, 0.066962};
 			discreteInitIndex = 0;
 			distanceZoomMin = 100;
 			distanceZoomMax = 600;
@@ -556,9 +561,9 @@
 			opticsFlare = 1;
 			opticsPPEffects[] = {"OpticsCHAbera3", "OpticsBlur1"};
 			opticsZoomMin = 0.523600;
-			opticsZoomMax = 0.065433;
+			opticsZoomMax = 0.089257;
 			opticsZoomInit = 0.523600;
-			discretefov[] = {0.523600, 0.130867, 0.065433};
+			discretefov[] = {0.523600, 0.178160, 0.089257};
 			discreteInitIndex = 0;
 			distanceZoomMin = 100;
 			distanceZoomMax = 600;
@@ -629,9 +634,9 @@
 			opticsFlare = 1;
 			opticsPPEffects[] = {"OpticsCHAbera3", "OpticsBlur1"};
 			opticsZoomMin = 0.523600;
-			opticsZoomMax = 0.065433;
+			opticsZoomMax = 0.089257;
 			opticsZoomInit = 0.523600;
-			discretefov[] = {0.523600, 0.130867, 0.065433};
+			discretefov[] = {0.523600, 0.178160, 0.089257};
 			discreteInitIndex = 0;
 			distanceZoomMin = 100;
 			distanceZoomMax = 600;
@@ -702,9 +707,9 @@
 			opticsFlare = 1;
 			opticsPPEffects[] = {"OpticsCHAbera3", "OpticsBlur1"};
 			opticsZoomMin = 0.523600;
-			opticsZoomMax = 0.049075;
+			opticsZoomMax = 0.066962;
 			opticsZoomInit = 0.523600;
-			discretefov[] = {0.523600, 0.098150, 0.049075};
+			discretefov[] = {0.523600, 0.133775, 0.066962};
 			discreteInitIndex = 0;
 			distanceZoomMin = 100;
 			distanceZoomMax = 600;
@@ -1200,8 +1205,8 @@
 			memoryPointCamera = "eyeScope";
 			cameraDir = "cameraDir";
 			useModelOptics = 1;
-			modelOptics = "\DZ\weapons\attachments\optics\opticview_pso1_vss.p3d";
-			preloadOpticType = "Preload2DOptic_Pso1_VSS";
+			modelOptics = "\LFV_Arsenal\data\attachments\models\lfv_vista_oriental.p3d";
+			preloadOpticType = "LFV_Precarga_VistaOriental";
 			opticsDisablePeripherialVision = 0.67;
 			opticsFlare = 1;
 			opticsPPEffects[] = {"OpticsCHAbera3", "OpticsBlur1"};
@@ -1477,9 +1482,9 @@
 			opticsFlare = 1;
 			opticsPPEffects[] = {"OpticsCHAbera3", "OpticsBlur1"};
 			opticsZoomMin = 0.523600;
-			opticsZoomMax = 0.098150;
+			opticsZoomMax = 0.133775;
 			opticsZoomInit = 0.523600;
-			discretefov[] = {0.523600, 0.098150};
+			discretefov[] = {0.523600, 0.133775};
 			discreteInitIndex = 0;
 			distanceZoomMin = 100;
 			distanceZoomMax = 600;
@@ -3454,15 +3459,15 @@
 			memoryPointCamera = "eyeScope";
 			cameraDir = "cameraDir";
 			useModelOptics = 1;
-			modelOptics = "\DZ\weapons\attachments\optics\opticview_pso1_vss.p3d";
-			preloadOpticType = "Preload2DOptic_Pso1_VSS";
+			modelOptics = "\LFV_Arsenal\data\attachments\models\lfv_vista_oriental.p3d";
+			preloadOpticType = "LFV_Precarga_VistaOriental";
 			opticsDisablePeripherialVision = 0.67;
 			opticsFlare = 1;
 			opticsPPEffects[] = {"OpticsCHAbera3", "OpticsBlur1"};
 			opticsZoomMin = 0.523600;
-			opticsZoomMax = 0.065433;
+			opticsZoomMax = 0.089257;
 			opticsZoomInit = 0.523600;
-			discretefov[] = {0.523600, 0.065433};
+			discretefov[] = {0.523600, 0.089257};
 			discreteInitIndex = 0;
 			distanceZoomMin = 100;
 			distanceZoomMax = 600;
@@ -4200,8 +4205,8 @@
 			memoryPointCamera = "eyeScope";
 			cameraDir = "cameraDir";
 			useModelOptics = 1;
-			modelOptics = "\DZ\weapons\attachments\optics\opticview_pso1_vss.p3d";
-			preloadOpticType = "Preload2DOptic_Pso1_VSS";
+			modelOptics = "\LFV_Arsenal\data\attachments\models\lfv_vista_oriental.p3d";
+			preloadOpticType = "LFV_Precarga_VistaOriental";
 			opticsDisablePeripherialVision = 0.67;
 			opticsFlare = 1;
 			opticsPPEffects[] = {"OpticsCHAbera3", "OpticsBlur1"};
@@ -4412,8 +4417,8 @@
 			memoryPointCamera = "eyeScope";
 			cameraDir = "cameraDir";
 			useModelOptics = 1;
-			modelOptics = "\DZ\weapons\attachments\optics\opticview_pso1_vss.p3d";
-			preloadOpticType = "Preload2DOptic_Pso1_VSS";
+			modelOptics = "\LFV_Arsenal\data\attachments\models\lfv_vista_oriental.p3d";
+			preloadOpticType = "LFV_Precarga_VistaOriental";
 			opticsDisablePeripherialVision = 0.67;
 			opticsFlare = 1;
 			opticsPPEffects[] = {"OpticsCHAbera3", "OpticsBlur1"};
@@ -4616,8 +4621,8 @@
 			memoryPointCamera = "eyeScope";
 			cameraDir = "cameraDir";
 			useModelOptics = 1;
-			modelOptics = "\DZ\weapons\attachments\optics\opticview_pso1_vss.p3d";
-			preloadOpticType = "Preload2DOptic_Pso1_VSS";
+			modelOptics = "\LFV_Arsenal\data\attachments\models\lfv_vista_oriental.p3d";
+			preloadOpticType = "LFV_Precarga_VistaOriental";
 			opticsDisablePeripherialVision = 0.67;
 			opticsFlare = 1;
 			opticsPPEffects[] = {"OpticsCHAbera3", "OpticsBlur1"};
@@ -4690,8 +4695,8 @@
 			memoryPointCamera = "eyeScope";
 			cameraDir = "cameraDir";
 			useModelOptics = 1;
-			modelOptics = "\DZ\weapons\attachments\optics\opticview_pso1_vss.p3d";
-			preloadOpticType = "Preload2DOptic_Pso1_VSS";
+			modelOptics = "\LFV_Arsenal\data\attachments\models\lfv_vista_oriental.p3d";
+			preloadOpticType = "LFV_Precarga_VistaOriental";
 			opticsDisablePeripherialVision = 0.67;
 			opticsFlare = 1;
 			opticsPPEffects[] = {"OpticsCHAbera3", "OpticsBlur1"};
@@ -4896,8 +4901,8 @@
 			memoryPointCamera = "eyeScope";
 			cameraDir = "cameraDir";
 			useModelOptics = 1;
-			modelOptics = "\DZ\weapons\attachments\optics\opticview_pso1_vss.p3d";
-			preloadOpticType = "Preload2DOptic_Pso1_VSS";
+			modelOptics = "\LFV_Arsenal\data\attachments\models\lfv_vista_oriental.p3d";
+			preloadOpticType = "LFV_Precarga_VistaOriental";
 			opticsDisablePeripherialVision = 0.67;
 			opticsFlare = 1;
 			opticsPPEffects[] = {"OpticsCHAbera3", "OpticsBlur1"};
@@ -5104,8 +5109,8 @@
 			memoryPointCamera = "eyeScope";
 			cameraDir = "cameraDir";
 			useModelOptics = 1;
-			modelOptics = "\DZ\weapons\attachments\optics\opticview_pso1_vss.p3d";
-			preloadOpticType = "Preload2DOptic_Pso1_VSS";
+			modelOptics = "\LFV_Arsenal\data\attachments\models\lfv_vista_oriental.p3d";
+			preloadOpticType = "LFV_Precarga_VistaOriental";
 			opticsDisablePeripherialVision = 0.67;
 			opticsFlare = 1;
 			opticsPPEffects[] = {"OpticsCHAbera3", "OpticsBlur1"};
@@ -6199,8 +6204,8 @@
 			memoryPointCamera = "eyeScope";
 			cameraDir = "cameraDir";
 			useModelOptics = 1;
-			modelOptics = "\DZ\weapons\attachments\optics\opticview_pso1_vss.p3d";
-			preloadOpticType = "Preload2DOptic_Pso1_VSS";
+			modelOptics = "\LFV_Arsenal\data\attachments\models\lfv_vista_oriental.p3d";
+			preloadOpticType = "LFV_Precarga_VistaOriental";
 			opticsDisablePeripherialVision = 0.67;
 			opticsFlare = 1;
 			opticsPPEffects[] = {"OpticsCHAbera3", "OpticsBlur1"};
@@ -6271,8 +6276,8 @@
 			memoryPointCamera = "eyeScope";
 			cameraDir = "cameraDir";
 			useModelOptics = 1;
-			modelOptics = "\DZ\weapons\attachments\optics\opticview_pso1_vss.p3d";
-			preloadOpticType = "Preload2DOptic_Pso1_VSS";
+			modelOptics = "\LFV_Arsenal\data\attachments\models\lfv_vista_oriental.p3d";
+			preloadOpticType = "LFV_Precarga_VistaOriental";
 			opticsDisablePeripherialVision = 0.67;
 			opticsFlare = 1;
 			opticsPPEffects[] = {"OpticsCHAbera3", "OpticsBlur1"};
@@ -6343,8 +6348,8 @@
 			memoryPointCamera = "eyeScope";
 			cameraDir = "cameraDir";
 			useModelOptics = 1;
-			modelOptics = "\DZ\weapons\attachments\optics\opticview_pso1_vss.p3d";
-			preloadOpticType = "Preload2DOptic_Pso1_VSS";
+			modelOptics = "\LFV_Arsenal\data\attachments\models\lfv_vista_oriental.p3d";
+			preloadOpticType = "LFV_Precarga_VistaOriental";
 			opticsDisablePeripherialVision = 0.67;
 			opticsFlare = 1;
 			opticsPPEffects[] = {"OpticsCHAbera3", "OpticsBlur1"};
@@ -6547,8 +6552,8 @@
 			memoryPointCamera = "eyeScope";
 			cameraDir = "cameraDir";
 			useModelOptics = 1;
-			modelOptics = "\DZ\weapons\attachments\optics\opticview_pso1_vss.p3d";
-			preloadOpticType = "Preload2DOptic_Pso1_VSS";
+			modelOptics = "\LFV_Arsenal\data\attachments\models\lfv_vista_oriental.p3d";
+			preloadOpticType = "LFV_Precarga_VistaOriental";
 			opticsDisablePeripherialVision = 0.67;
 			opticsFlare = 1;
 			opticsPPEffects[] = {"OpticsCHAbera3", "OpticsBlur1"};
@@ -6619,8 +6624,8 @@
 			memoryPointCamera = "eyeScope";
 			cameraDir = "cameraDir";
 			useModelOptics = 1;
-			modelOptics = "\DZ\weapons\attachments\optics\opticview_pso1_vss.p3d";
-			preloadOpticType = "Preload2DOptic_Pso1_VSS";
+			modelOptics = "\LFV_Arsenal\data\attachments\models\lfv_vista_oriental.p3d";
+			preloadOpticType = "LFV_Precarga_VistaOriental";
 			opticsDisablePeripherialVision = 0.67;
 			opticsFlare = 1;
 			opticsPPEffects[] = {"OpticsCHAbera3", "OpticsBlur1"};
@@ -6727,8 +6732,7 @@
 		displayName = "$STR_TK_G36_HENSOLDT_HKV_CARRY_HANDLE_3X_OPTIC";
 		descriptionShort = "$STR_TK_G36_HENSOLDT_HKV_CARRY_HANDLE_3X_OPTIC_DESC";
 		inventorySlot[] = {"LFV_ReceiverOptic", "LFV_HGOptic"};
-		attachments[] = {};
-
+		attachments[] = {"LFV_HGOptic"};
 		weight = 500;
 		itemSize[] = {2,1};
 		recoilModifier[] = {1,1,1};
@@ -6772,6 +6776,19 @@
 			PPMaskProperties[] = {0.5, 0.5, 0.47, 0.1};
 			PPLensProperties[] = {0.075, 0.15, 0, 0};
 			PPBlurProperties = 0.3;
+		};
+		class OpticsInfoWeaponOverride
+		{
+			memoryPointCamera = "eyeIronsights";
+			cameraDir = "cameraDirIronsights";
+			opticsZoomMin = 0.5236;
+			opticsZoomMax = 0.5236;
+			opticsZoomInit = 0.5236;
+			distanceZoomMin = 100;
+			distanceZoomMax = 100;
+			discreteDistance[] = {100};
+			discreteDistanceInitIndex = 0;
+			PPDOFProperties[] = {1, 0.1, 20, 200, 4, 10};
 		};
 		lfvRailReq = "optic_g36";
 		class LFV_Part
@@ -6971,9 +6988,9 @@
 			opticsFlare = 1;
 			opticsPPEffects[] = {"OpticsCHAbera3", "OpticsBlur1"};
 			opticsZoomMin = 0.523600;
-			opticsZoomMax = 0.196300;
+			opticsZoomMax = 0.266364;
 			opticsZoomInit = 0.523600;
-			discretefov[] = {0.523600, 0.196300};
+			discretefov[] = {0.523600, 0.266364};
 			discreteInitIndex = 0;
 			distanceZoomMin = 100;
 			distanceZoomMax = 600;

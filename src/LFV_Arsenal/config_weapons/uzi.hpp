@@ -164,7 +164,8 @@ class TK_Uzi: MP5K
 			"muzzle",
 			"tactical",
 			"magazine",
-			"stock"
+			"stock",
+			"hg_optic"
 		};
 		vital[] = { };
 	};
